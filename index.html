@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saldova — Prueba (Google Sheets)</title>
+<title>Saldova Cloudflare — PRUEBA (Google Sheets)</title>
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#1c2434;--mut:#68738a;--pri:#2f6fed;--pri2:#1d4fb8;--ok:#12805c;--warn:#b54708;--bad:#c0392b;--line:#e3e8f2;--side:#16213a;--side2:#1f2f52}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
@@ -11,54 +11,69 @@ a{color:var(--pri)}button{font:inherit;cursor:pointer}
 .btn{background:var(--pri);color:#fff;border:0;border-radius:999px;padding:.55rem 1.1rem;font-weight:600}
 .btn:hover{background:var(--pri2)}.btn.sec{background:#eef2fb;color:var(--pri2)}.btn.danger{background:#fdecea;color:var(--bad)}
 .btn.sm{padding:.3rem .8rem;font-size:.85rem}
-input,select,textarea{font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;width:100%;background:#fff}
+input,select,textarea{font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;width:100%;background:#fff;color:var(--ink)}
 label{font-size:.82rem;color:var(--mut);display:block;margin:.6rem 0 .25rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem;box-shadow:0 1px 3px rgba(20,30,60,.05)}
 .badge{display:inline-block;padding:.15rem .6rem;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.04em}
 .badge.prueba{background:#fff3d6;color:var(--warn);border:1px solid #f2d492}
 .badge.ok{background:#e2f4ec;color:var(--ok)}.badge.off{background:#eef1f6;color:var(--mut)}
-table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line)}
+.badge.actor{background:#e8effe;color:var(--pri2)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mut);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
 .num{text-align:right;font-variant-numeric:tabular-nums}
-/* Acceso */
 #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem;background:linear-gradient(135deg,#16213a,#2f6fed)}
-.loginbox{background:#fff;border-radius:20px;padding:2rem;width:min(400px,100%);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.loginbox{background:#fff;border-radius:20px;padding:2rem;width:min(430px,100%);box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .logo{font-size:2rem;font-weight:800;letter-spacing:-.02em}.logo span{color:var(--pri)}
-/* App */
 #app{display:none;min-height:100vh}
-aside{position:fixed;inset:0 auto 0 0;width:232px;background:var(--side);color:#dbe4f5;padding:1.2rem .9rem;overflow:auto}
-aside .logo{color:#fff;font-size:1.5rem;padding:0 .4rem}
-aside nav{margin-top:1.2rem;display:flex;flex-direction:column;gap:.25rem}
-aside nav button{background:none;border:0;color:#c6d3ec;text-align:left;padding:.65rem .8rem;border-radius:10px;font-weight:600}
+aside{position:fixed;inset:0 auto 0 0;width:244px;background:var(--side);color:#dbe4f5;padding:1.1rem .8rem;overflow:auto;z-index:20}
+aside .logo{color:#fff;font-size:1.45rem;padding:0 .4rem}
+aside .actor{padding:0 .4rem;margin-top:.35rem;font-size:.8rem;color:#aebfdd}
+aside nav{margin-top:1rem;display:flex;flex-direction:column;gap:.18rem}
+aside nav button{background:none;border:0;color:#c6d3ec;text-align:left;padding:.55rem .75rem;border-radius:10px;font-weight:600;font-size:.93rem}
 aside nav button:hover{background:var(--side2);color:#fff}aside nav button.act{background:var(--pri);color:#fff}
-aside .pie{margin-top:1.4rem;font-size:.78rem;color:#8fa3c8;padding:0 .4rem;line-height:1.5}
-main{margin-left:232px;padding:1.4rem;max-width:1200px}
-.topbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
-.topbar h1{font-size:1.45rem;margin:0}
-.grid{display:grid;gap:1rem}.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.kpi .v{font-size:1.7rem;font-weight:800;margin:.2rem 0}.kpi .t{color:var(--mut);font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+aside .pie{margin-top:1.2rem;font-size:.76rem;color:#8fa3c8;padding:0 .4rem;line-height:1.5}
+main{margin-left:244px;padding:1.3rem;max-width:1380px}
+.topbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.topbar h1{font-size:1.4rem;margin:0}
+.layout{display:flex;gap:1rem;align-items:flex-start}
+.contenido{flex:1;min-width:0}
+.menuderecho{width:232px;flex:0 0 232px;position:sticky;top:1rem}
+.menuderecho .card{padding:.7rem}
+.menuderecho h4{margin:.2rem .4rem .6rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.menuderecho button.op{display:block;width:100%;text-align:left;background:none;border:0;padding:.55rem .65rem;border-radius:9px;font-weight:600;color:var(--ink)}
+.menuderecho button.op:hover{background:#eef2fb}.menuderecho button.op.act{background:var(--pri);color:#fff}
+.grid{display:grid;gap:1rem}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.kpi .v{font-size:1.55rem;font-weight:800;margin:.2rem 0}.kpi .t{color:var(--mut);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
 .bar{height:14px;background:#e8edf7;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);border-radius:99px}
-.view{display:none}.view.act{display:block}
 .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
 .modal{position:fixed;inset:0;background:rgba(15,22,40,.55);display:none;align-items:flex-start;justify-content:center;padding:2rem 1rem;z-index:50;overflow:auto}
-.modal.open{display:flex}.modal .box{background:#fff;border-radius:18px;padding:1.4rem;width:min(520px,100%)}
+.modal.open{display:flex}.modal .box{background:#fff;border-radius:18px;padding:1.4rem;width:min(560px,100%);max-height:calc(100vh - 4rem);overflow:auto}
 .toast{position:fixed;bottom:1.2rem;right:1.2rem;background:#16213a;color:#fff;padding:.8rem 1.1rem;border-radius:12px;display:none;z-index:60;max-width:90vw}
-pre{background:#0f1830;color:#d7e3ff;padding:1rem;border-radius:12px;overflow:auto;font-size:.78rem;max-height:340px}
+pre{background:#0f1830;color:#d7e3ff;padding:1rem;border-radius:12px;overflow:auto;font-size:.78rem;max-height:340px;white-space:pre-wrap}
 ol li{margin:.45rem 0}
-@media(max-width:760px){aside{position:static;width:auto}main{margin-left:0}aside nav{flex-direction:row;flex-wrap:wrap}}
+.aviso{background:#fff8e6;border:1px solid #f2d492;border-radius:12px;padding:.85rem 1rem;color:#7a3c06}
+.nodisp{background:#fdf0ef;border:1px solid #f3c2bd;border-radius:12px;padding:1rem;color:#7c241a}
+.mut{color:var(--mut)} .scroll{overflow:auto}
+@media(max-width:900px){aside{position:static;width:auto}main{margin-left:0}aside nav{flex-direction:row;flex-wrap:wrap}.layout{flex-direction:column}.menuderecho{width:100%;flex:none;position:static}}
 </style>
 </head>
 <body>
 
-<!-- ===== Acceso ===== -->
+<!-- ===== Acceso (PRUEBA: entra cualquier usuario) ===== -->
 <section id="login">
   <div class="loginbox">
-    <div class="logo">Saldova<span>.</span></div>
-    <p style="color:var(--mut);margin:.3rem 0 1rem">Sistema contable y de gestión — TCP · MIPYME · PDL</p>
+    <div class="logo">Saldova<span>.</span> Cloudflare</div>
+    <p class="mut" style="margin:.3rem 0 1rem">Sistema contable y de gestión — TCP · MIPYME · PDL</p>
     <span class="badge prueba">PRUEBA · GOOGLE SHEETS</span>
     <label>Usuario</label><input id="li-user" value="leonardo" autocomplete="username">
     <label>Contraseña</label><input id="li-pass" type="password" value="prueba" autocomplete="current-password">
-    <p style="font-size:.82rem;color:var(--mut)">En esta prueba entra con cualquier usuario y contraseña. No pongas datos reales.</p>
+    <label>Rol en esta prueba</label>
+    <select id="li-rol">
+      <option value="general">Administrador general (ve el Panel)</option>
+      <option value="negocio">Administrador del negocio</option>
+      <option value="usuario">Usuario del negocio</option>
+    </select>
+    <p style="font-size:.82rem" class="mut">En esta prueba entra con cualquier usuario y contraseña; el rol solo sirve para probar qué se ve. No pongas datos reales: la URL de Apps Script es pública para quien la conozca.</p>
     <button class="btn" style="width:100%" onclick="entrar()">Entrar</button>
   </div>
 </section>
@@ -67,123 +82,26 @@ ol li{margin:.45rem 0}
 <div id="app">
 <aside>
   <div class="logo">Saldova<span>.</span></div>
+  <div class="actor" id="actor-actual"></div>
   <div style="padding:0 .4rem;margin-top:.4rem"><span class="badge prueba">PRUEBA</span> <span id="estado-conexion" class="badge off">Demo local</span></div>
-  <nav id="menu">
-    <button data-v="inicio" class="act">🏠 Inicio</button>
-    <button data-v="banco">🏦 Banco</button>
-    <button data-v="onat">🧾 ONAT</button>
-    <button data-v="nomina">👥 Nómina</button>
-    <button data-v="inventarios">📦 Inventarios</button>
-    <button data-v="pos">🛒 POS</button>
-    <button data-v="contabilidad">📒 Contabilidad</button>
-    <button data-v="negocios">🏢 Negocios</button>
-    <button data-v="conexion">🔗 Google Sheets</button>
-  </nav>
-  <div class="pie">Versión de prueba estática.<br>Base de datos: Google Sheets (Apps Script) o demo local.<br>No sustituye a Saldova v708 ni a su MySQL.</div>
+  <nav id="menu"></nav>
+  <div class="pie">Versión de prueba estática (Cloudflare) con base de datos en Google Sheets o demo local.<br>No sustituye a Saldova v708 ni a su MySQL. Sin datos reales.</div>
 </aside>
 
 <main>
   <div class="topbar">
-    <h1 id="titulo">Inicio</h1>
+    <h1 id="titulo">Inicio / Resumen</h1>
     <div class="row">
       <select id="sel-negocio" style="width:auto" onchange="cambiarNegocio()"></select>
+      <button class="btn sec sm" id="btn-ojo" title="Mostrar u ocultar el menú de opciones" onclick="alternarMenuDerecho()">👁</button>
       <button class="btn sec sm" onclick="sincronizar()">↻ Sincronizar</button>
       <button class="btn sec sm" onclick="salir()">Salir</button>
     </div>
   </div>
-
-  <!-- Inicio -->
-  <section class="view act" id="v-inicio">
-    <div class="grid g4" id="kpis"></div>
-    <div class="grid g2" style="margin-top:1rem">
-      <div class="card"><h3>Ingresos vs gastos (prueba)</h3><div id="grafico"></div></div>
-      <div class="card"><h3>Últimas operaciones</h3><div id="ultimas"></div></div>
-    </div>
-  </section>
-
-  <!-- Banco -->
-  <section class="view" id="v-banco">
-    <div class="card">
-      <div class="row sp"><h3 style="margin:0">Operaciones bancarias</h3>
-      <button class="btn sm" onclick="formOperacion()">+ Nueva operación</button></div>
-      <div id="tabla-operaciones" style="margin-top:.8rem;overflow:auto"></div>
-    </div>
-  </section>
-
-  <!-- ONAT -->
-  <section class="view" id="v-onat">
-    <div class="grid g4" id="onat-kpis"></div>
-    <div class="card" style="margin-top:1rem"><h3>Aportes detectados en Banco</h3><div id="onat-tabla"></div>
-    <p style="color:var(--mut);font-size:.85rem">Prueba: se listan las operaciones de tipo «Aporte ONAT». Sin cálculo fiscal real.</p></div>
-  </section>
-
-  <!-- Nómina -->
-  <section class="view" id="v-nomina">
-    <div class="card">
-      <div class="row sp"><h3 style="margin:0">Trabajadores</h3>
-      <button class="btn sm" onclick="formTrabajador()">+ Nuevo trabajador</button></div>
-      <div id="tabla-trabajadores" style="margin-top:.8rem;overflow:auto"></div>
-    </div>
-  </section>
-
-  <!-- Inventarios -->
-  <section class="view" id="v-inventarios">
-    <div class="card">
-      <div class="row sp"><h3 style="margin:0">Productos</h3>
-      <button class="btn sm" onclick="formProducto()">+ Nuevo producto</button></div>
-      <div id="tabla-productos" style="margin-top:.8rem;overflow:auto"></div>
-    </div>
-  </section>
-
-  <!-- POS -->
-  <section class="view" id="v-pos">
-    <div class="grid g2">
-      <div class="card"><h3>Productos a la venta</h3><div id="pos-productos"></div></div>
-      <div class="card"><h3>Venta actual</h3><div id="pos-carrito"></div>
-        <div class="row sp" style="margin-top:1rem"><strong>Total</strong><strong id="pos-total">0.00 CUP</strong></div>
-        <button class="btn" style="width:100%;margin-top:.8rem" onclick="cobrar()">Cobrar</button></div>
-    </div>
-  </section>
-
-  <!-- Contabilidad -->
-  <section class="view" id="v-contabilidad">
-    <div class="card"><h3>Asientos (desde operaciones)</h3><div id="tabla-asientos" style="overflow:auto"></div>
-    <p style="color:var(--mut);font-size:.85rem">Prueba: cada operación genera un asiento simple Debe/Haber. Sin dinámica NCIF real.</p></div>
-  </section>
-
-  <!-- Negocios -->
-  <section class="view" id="v-negocios">
-    <div class="card">
-      <div class="row sp"><h3 style="margin:0">Negocios</h3>
-      <button class="btn sm" onclick="formNegocio()">+ Nuevo negocio</button></div>
-      <div id="tabla-negocios" style="margin-top:.8rem;overflow:auto"></div>
-    </div>
-  </section>
-
-  <!-- Conexión Google Sheets -->
-  <section class="view" id="v-conexion">
-    <div class="card">
-      <h3>Conectar con Google Sheets</h3>
-      <p>Mientras no conectes tu hoja, Saldova trabaja en <strong>modo demo local</strong> (los datos se guardan solo en este navegador). Para usar Google Sheets como base de datos:</p>
-      <ol>
-        <li>Crea una hoja de cálculo nueva en Google Sheets (nombre sugerido: <em>Saldova Prueba</em>).</li>
-        <li>En la hoja: menú <strong>Extensiones → Apps Script</strong>.</li>
-        <li>Borra el código que traiga y pega el código de abajo (también está en <code>apps-script/Codigo.gs</code> del repositorio).</li>
-        <li>Pulsa <strong>Implementar → Nueva implementación → Aplicación web</strong>. Ejecutar como: <em>Yo</em>. Acceso: <em>Cualquier persona</em>.</li>
-        <li>Copia la URL que termina en <code>/exec</code> y pégala aquí:</li>
-      </ol>
-      <label>URL de la aplicación web (Apps Script)</label>
-      <input id="url-script" placeholder="https://script.google.com/macros/s/XXXX/exec">
-      <div class="row" style="margin-top:.8rem">
-        <button class="btn" onclick="guardarConexion()">Guardar y probar conexión</button>
-        <button class="btn sec" onclick="desconectar()">Volver a demo local</button>
-      </div>
-      <p id="conexion-msg" style="color:var(--mut)"></p>
-      <h4>Código para pegar en Apps Script</h4>
-      <button class="btn sec sm" onclick="copiarCodigo()">Copiar código</button>
-      <pre id="codigo-gs"></pre>
-    </div>
-  </section>
+  <div class="layout">
+    <div class="contenido" id="contenido"></div>
+    <div class="menuderecho" id="menuderecho"></div>
+  </div>
 </main>
 </div>
 
@@ -192,298 +110,1049 @@ ol li{margin:.45rem 0}
 
 <script>
 "use strict";
-/* ============ Estado ============ */
-const LS_DATOS="saldova-prueba-datos", LS_URL="saldova-prueba-url-script";
-let db = cargarLocal() || datosDemo();
-let negocioActivo = db.negocios[0] ? db.negocios[0].id : null;
-let carrito = [];
+/* ================================================================
+   Saldova Cloudflare — PRUEBA estática, un solo archivo, sin build.
+   Base de datos: Google Sheets vía Apps Script genérico por tabla,
+   o demo local en localStorage. Datos de ejemplo inventados.
+   Separación estricta: cada registro lleva negocio_id y cada
+   módulo/opción declara a qué actor pertenece (TCP/MIPYME/PDL);
+   lo de otro actor no se muestra.
+   ================================================================ */
+const TODOS=["TCP","MIPYME","PDL"];
+const NO_DISP="No disponible en Cloudflare/Sheets: requiere Saldova v708 en PC";
+/* Constructores de opciones:
+   crud = tabla CRUD genérica (alta/editar/borrar/buscar) sobre una pestaña Sheets
+   calc = cálculo en el navegador   nd = no disponible (marcado, sin fingir) */
+function crud(id,label,tabla,campos,extra){return Object.assign({id:id,label:label,tipo:"crud",tabla:tabla,campos:campos},extra||{});}
+function calc(id,label,fn,extra){return Object.assign({id:id,label:label,tipo:"calc",fn:fn},extra||{});}
+function nd(id,label,motivo,extra){return Object.assign({id:id,label:label,tipo:"nd",motivo:motivo},extra||{});}
+/* Campos: "nombre", "importe:numero", "fecha:fecha", "nota:textarea",
+   "tipo:select(Ingreso|Gasto)" */
+const MODULOS=[
+{id:"inicio",label:"🏠 Inicio / Resumen",opciones:[
+  calc("resumen","Resumen e indicadores","resumenInicio"),
+  calc("guia15","Guía del 15%","guia15"),
+  calc("ultimas","Últimas operaciones","ultimasOps"),
+  crud("pendientes","Pendientes y avisos","pendientes","fecha:fecha,titulo,detalle:textarea,estado:select(Pendiente|Hecho)")]},
+{id:"panel",label:"🛠 Panel",soloGeneral:true,opciones:[
+  crud("negocios","Negocios (todos)","negocios","nombre,tipo:select(TCP|MIPYME|PDL),nit,activo:select(Sí|No)",{global:true}),
+  crud("usuarios","Usuarios (todos)","usuarios","nombre,usuario,rol:select(Administrador general|Administrador del negocio|Usuario),activo:select(Sí|No)",{global:true}),
+  calc("estado","Estado de la prueba","estadoPanel"),
+  nd("servidor","Servidor MySQL e instalador","El puente MySQL, el instalador y la base única de Saldova viven en la PC. Aquí el Panel es limitado: solo negocios, usuarios y estado de la conexión Sheets.")]},
+{id:"admin-negocio",label:"🏢 Administración del negocio",opciones:[
+  calc("datos","Datos del negocio","datosNegocio"),
+  crud("usuarios-negocio","Usuarios del negocio","usuarios","nombre,usuario,rol:select(Administrador del negocio|Usuario),activo:select(Sí|No)"),
+  crud("periodos","Periodos","periodos","nombre,desde:fecha,hasta:fecha,estado:select(Abierto|Cerrado)"),
+  calc("respaldo","Respaldo JSON (navegador)","respaldoJson"),
+  nd("salvas","Salvas de Saldova v708","Las salvas completas de la copia de trabajo y su restauración son de la versión de PC.")]},
+{id:"registro",label:"📓 Registro de Ingresos y Gastos",actores:["TCP"],opciones:[
+  crud("ingresos","Ingresos","registro_ingresos","fecha:fecha,concepto,importe:numero,referencia"),
+  crud("gastos","Gastos","registro_gastos","fecha:fecha,concepto,importe:numero,referencia"),
+  calc("resumen-mes","Resumen del registro","resumenRegistro")]},
+{id:"contabilidad",label:"📒 Contabilidad",opciones:[
+  crud("asientos","Asientos","asientos","fecha:fecha,concepto,cuenta_debe,cuenta_haber,importe:numero"),
+  crud("cuentas","Plan de cuentas","cuentas","codigo,nombre,tipo:select(Activo|Pasivo|Capital|Ingreso|Gasto)"),
+  calc("balance","Balance de comprobación","balanceComprobacion"),
+  nd("cierre-contable","Cierre contable definitivo","El cierre con dinámica NCIF completa y saldos auditados es de la versión de PC.")]},
+{id:"inventarios",label:"📦 Inventarios",opciones:[
+  crud("productos","Productos","productos","nombre,precio:numero,costo:numero,existencia:numero,unidad,almacen"),
+  crud("movimientos","Movimientos","inventario_movimientos","fecha:fecha,producto,tipo:select(Entrada|Salida|Ajuste),cantidad:numero,motivo"),
+  crud("almacenes","Almacenes","almacenes","nombre,responsable,direccion"),
+  calc("valorizacion","Existencias y valorización","valorizacion")]},
+{id:"nomina",label:"👥 Nómina",opciones:[
+  crud("trabajadores","Trabajadores","trabajadores","nombre,cargo,salario:numero,dias:numero,descuento_porciento:numero"),
+  calc("prenomina","Prenómina (cálculo simple)","prenomina"),
+  crud("pagos","Pagos de nómina","nomina_pagos","fecha:fecha,trabajador,concepto,importe:numero"),
+  calc("socios","Nómina de socios (utilidades)","nominaSocios")]},
+{id:"pos",label:"🛒 Punto de Venta",opciones:[
+  calc("vender","Vender","posVender"),
+  crud("ventas","Ventas registradas","ventas_pos","fecha:fecha,detalle,total:numero,forma_pago:select(Efectivo|Transferencia|Tarjeta)"),
+  crud("caja","Caja","caja","fecha:fecha,concepto,tipo:select(Entrada|Salida),importe:numero")]},
+{id:"produccion",label:"🏭 Producción",opciones:[
+  crud("ordenes","Órdenes de producción","produccion_ordenes","fecha:fecha,producto,cantidad:numero,estado:select(Planificada|En proceso|Terminada)"),
+  crud("recetas","Recetas / fichas","produccion_recetas","producto,materiales:textarea,costo_materiales:numero,mano_obra:numero"),
+  crud("partes","Partes diarios","produccion_partes","fecha:fecha,responsable,producido:numero,observaciones:textarea")]},
+{id:"activos",label:"🏗 Activos Fijos",opciones:[
+  crud("aft","Activos fijos tangibles","activos_fijos","nombre,fecha_alta:fecha,valor:numero,vida_anos:numero,ubicacion"),
+  calc("depreciacion","Depreciación (cálculo)","depreciacion"),
+  crud("movimientos-aft","Movimientos de AFT","activos_movimientos","fecha:fecha,activo,tipo:select(Alta|Baja|Traslado),motivo")]},
+{id:"banco",label:"🏦 Banco",opciones:[
+  crud("operaciones","Operaciones de la cuenta","banco_operaciones","fecha:fecha,concepto,tipo:select(Ingreso|Gasto|Aporte ONAT|Transferencia),importe:numero,cuenta,referencia"),
+  crud("cuentas-tarjetas","Cuentas y tarjetas","banco_cuentas","nombre,banco,numero,tipo:select(Cuenta|Tarjeta),saldo_inicial:numero"),
+  crud("reglas","Reglas aprendidas","banco_reglas","patron,clasificacion,cuenta_contable"),
+  crud("estados","Estados importados (registro)","banco_estados","fecha:fecha,cuenta,periodo,operaciones:numero,estado:select(Importado|Revisado)"),
+  calc("saldos","Saldos por cuenta","saldosBanco"),
+  nd("importar-estado","Importar estado PDF del banco","La lectura automática de estados BANDEC/BPA y su aprendizaje completo son de la versión de PC. Aquí las operaciones se registran a mano.")]},
+{id:"onat",label:"🧾 ONAT",opciones:[
+  calc("vector","Vector fiscal (desde Banco y aportes)","vectorFiscal"),
+  crud("aportes","Aportes registrados","onat_aportes","fecha:fecha,aporte,parrafo,importe:numero,referencia"),
+  crud("dj","Declaraciones juradas (registro)","onat_dj","periodo,tipo,fecha_presentacion:fecha,estado:select(Pendiente|Presentada)"),
+  crud("reclamos","Reclamos a la ONAT","onat_reclamos","fecha:fecha,motivo,importe:numero,estado:select(Pendiente|Enviado|Resuelto)"),
+  crud("aportes-tcp","Aportes del TCP","onat_aportes","fecha:fecha,aporte,parrafo,importe:numero,referencia",{actores:["TCP"]}),
+  crud("utilidades-mipyme","Utilidades de la MIPYME","onat_aportes","fecha:fecha,aporte,parrafo,importe:numero,referencia",{actores:["MIPYME"]}),
+  crud("aportes-pdl","Aportes del PDL","onat_aportes","fecha:fecha,aporte,parrafo,importe:numero,referencia",{actores:["PDL"]}),
+  nd("presentar","Presentar DJ en línea","La presentación oficial y la firma son trámites externos; Saldova v708 prepara los PDF en la PC.")]},
+{id:"trimestre",label:"🗓 Trimestre",opciones:[
+  calc("resumen-tri","Resumen trimestral y guía 15%","resumenTrimestre"),
+  crud("obligaciones","Obligaciones del trimestre","trimestre_obligaciones","trimestre,concepto,vence:fecha,importe:numero,estado:select(Pendiente|Pagada)"),
+  crud("pagos-tri","Pagos del trimestre","trimestre_pagos","fecha:fecha,concepto,importe:numero,referencia")]},
+{id:"cierre",label:"🔒 Cierre",opciones:[
+  crud("checklist","Lista de cierre mensual","cierre_checklist","periodo,tarea,estado:select(Pendiente|Hecho),responsable"),
+  calc("previo","Resumen previo al cierre","resumenPrevioCierre"),
+  nd("cierre-anual","Cierre anual definitivo","El cierre anual que sella periodos y traslada saldos es de la versión de PC.")]},
+{id:"gestion",label:"🗂 Gestión",opciones:[
+  crud("facturas","Facturas","gestion_facturas","fecha:fecha,numero,cliente,importe:numero,estado:select(Emitida|Cobrada|Anulada)"),
+  crud("clientes","Clientes","clientes","nombre,nit,telefono,correo"),
+  crud("proveedores","Proveedores","proveedores","nombre,nit,telefono,correo"),
+  crud("contratos","Contratos","contratos","numero,contraparte,desde:fecha,hasta:fecha,importe:numero")]},
+{id:"informes",label:"📊 Informes",opciones:[
+  calc("ing-gastos","Ingresos y gastos","informeIngGastos"),
+  calc("informe-inv","Inventario valorizado","valorizacion"),
+  calc("informe-nomina","Costo de nómina","informeNomina"),
+  calc("exportar","Exportar CSV (navegador)","exportarCsv"),
+  nd("informes-pdf","Informes PDF oficiales","Los informes con formato oficial y firma son de la versión de PC.")]},
+{id:"tasas",label:"💱 Tasas",opciones:[
+  crud("tasas","Tasas editables","tasas","moneda,tasa:numero,fecha:fecha,fuente"),
+  calc("conversor","Conversor con tus tasas","conversor")]},
+{id:"ayuda",label:"❓ Ayuda",opciones:[
+  calc("manual","Manual de esta prueba","manualAyuda"),
+  crud("notas","Notas de ayuda","ayuda_notas","titulo,texto:textarea"),
+  nd("ayudante","Ayudante de Saldova","El ayudante experto que revisa módulos y ejecuta con tu sí vive en Saldova v708 en la PC.")]},
+{id:"costos",label:"🧮 Costos",opciones:[
+  crud("fichas","Fichas de costo","costos_fichas","producto,materiales:numero,mano_obra:numero,indirectos:numero"),
+  calc("calculo-costo","Cálculo de costo unitario","calculoCosto"),
+  crud("centros","Centros de costo","costos_centros","nombre,responsable")]},
+{id:"precios",label:"🏷 Precios",opciones:[
+  crud("lista","Lista de precios","precios_lista","producto,precio:numero,desde:fecha"),
+  calc("calculadora","Calculadora de precio","calculadoraPrecio"),
+  crud("historial","Historial de precios","precios_historial","fecha:fecha,producto,precio_anterior:numero,precio_nuevo:numero,motivo")]},
+{id:"auditoria",label:"🔍 Auditoría",opciones:[
+  crud("hallazgos","Hallazgos","auditoria_hallazgos","fecha:fecha,hallazgo,riesgo:select(Bajo|Medio|Alto),estado:select(Abierto|Cerrado)"),
+  crud("revisiones","Revisiones","auditoria_revisiones","fecha:fecha,area,revisor,resultado:textarea"),
+  calc("actividad","Registro de actividad (esta sesión)","registroActividad")]},
+{id:"disenador",label:"🎨 Diseñador",opciones:[
+  crud("plantillas","Plantillas (texto)","disenador_plantillas","nombre,contenido:textarea"),
+  crud("documentos","Documentos generados (registro)","disenador_documentos","fecha:fecha,nombre,plantilla"),
+  nd("visual","Diseñador visual de documentos","El diseñador visual con impresión y archivos locales es de la versión de PC.")]},
+{id:"complementos",label:"🧩 Complementos",opciones:[
+  crud("instalados","Complementos registrados","complementos","nombre,version,estado:select(Activo|Inactivo)"),
+  nd("instalar","Instalar complementos","Instalar código o complementos en el servidor no existe en Cloudflare/Sheets.")]},
+{id:"logistica",label:"🚚 Logística",opciones:[
+  crud("transporte","Transporte","logistica_transporte","vehiculo,chapa,responsable"),
+  crud("rutas","Rutas","logistica_rutas","nombre,origen,destino,distancia_km:numero"),
+  crud("entregas","Entregas","logistica_entregas","fecha:fecha,cliente,destino,estado:select(Pendiente|Entregada)"),
+  crud("combustible","Combustible","logistica_combustible","fecha:fecha,vehiculo,litros:numero,importe:numero")]},
+{id:"planificacion",label:"📈 Planificación",opciones:[
+  crud("planes","Planes","planificacion_planes","nombre,periodo,meta_ingresos:numero,meta_gastos:numero"),
+  crud("metas","Metas","planificacion_metas","meta,fecha:fecha,estado:select(Pendiente|Cumplida)"),
+  calc("presupuesto","Presupuesto vs real","presupuestoVsReal")]},
+{id:"informacion",label:"ℹ️ Información",opciones:[
+  calc("indicadores","Indicadores del negocio","resumenInicio"),
+  crud("normas","Normas y avisos (registro)","informacion_normas","fecha:fecha,titulo,referencia,resumen:textarea"),
+  crud("documentos-info","Documentos (registro)","informacion_documentos","nombre,ubicacion,fecha:fecha")]},
+{id:"fichafactura",label:"🧾 FichaFactura",opciones:[
+  crud("fichas-ff","Fichas","fichafactura_fichas","cliente,producto,precio:numero,observaciones:textarea"),
+  crud("facturas-ff","Facturas emitidas (registro)","fichafactura_facturas","fecha:fecha,numero,cliente,importe:numero"),
+  nd("emitir-ff","Emisión oficial","La emisión oficial con sus archivos es de la versión de PC.")]},
+{id:"facticuba",label:"📄 FactiCuba",opciones:[
+  crud("facturas-fc","Facturas (registro)","facticuba_facturas","fecha:fecha,numero,cliente,importe:numero,estado:select(Borrador|Emitida|Cobrada)"),
+  crud("clientes-fc","Clientes","clientes","nombre,nit,telefono,correo"),
+  nd("envio-fc","Envío y firma en línea","El envío/firma por servicios en línea no se hace desde esta prueba estática.")]},
+{id:"franwe",label:"📗 FRANWE",opciones:[
+  crud("datos-franwe","Datos FRANWE","franwe_datos","periodo,ingresos:numero,gastos:numero,observaciones:textarea"),
+  calc("guia-franwe","Guía 15% con datos FRANWE","guiaFranwe"),
+  nd("excel-franwe","Importar el Excel de FRANWE","Trabajar con archivos locales (tu Excel) es de la versión de PC; aquí los datos se teclean o van a Sheets.")]},
+{id:"asesoria",label:"🧭 Asesoría",opciones:[
+  crud("consultas","Consultas","asesoria_consultas","fecha:fecha,tema,consulta:textarea,estado:select(Pendiente|Respondida)"),
+  crud("asesorias","Asesorías recibidas","asesoria_registro","fecha:fecha,asesor,tema,resumen:textarea"),
+  nd("asesor-linea","Asesor en línea","La asesoría con IA/clave y normas citadas vive en Saldova v708 en la PC.")]},
+{id:"actividades",label:"🔎 Actividades",opciones:[
+  crud("buscador","Actividades registradas (buscar)","actividades_registro","actividad,codigo,actor:select(TCP|MIPYME|PDL),nota:textarea"),
+  crud("del-negocio","Actividades del negocio","actividades_negocio","actividad,codigo,desde:fecha,estado:select(Activa|Inactiva)"),
+  calc("aviso-actividades","Aviso legal","avisoActividades")]},
+{id:"sheets",label:"🔗 Google Sheets",opciones:[
+  calc("conexion","Conexión e instrucciones","conexionSheets"),
+  calc("tablas","Tablas y registros","tablasSheets"),
+  calc("seguridad","Seguridad de esta prueba","seguridadSheets")]}
+];
 
+/* ============ Tablas y campos ============ */
+function parseCampos(s){return s.split(",").map(function(p){
+  var i=p.indexOf(":"); if(i<0) return {nombre:p,tipo:"texto"};
+  var nombre=p.slice(0,i), resto=p.slice(i+1);
+  if(resto.indexOf("select(")===0) return {nombre:nombre,tipo:"select",opciones:resto.slice(7,-1).split("|")};
+  return {nombre:nombre,tipo:resto};
+});}
+const TABLAS={}; /* tabla -> {campos:[nombres], global:bool} */
+MODULOS.forEach(function(m){m.opciones.forEach(function(o){
+  if(o.tipo!=="crud") return;
+  o.camposParsed=parseCampos(o.campos);
+  if(!TABLAS[o.tabla]) TABLAS[o.tabla]={campos:["id","negocio_id"],global:!!o.global};
+  o.camposParsed.forEach(function(c){if(TABLAS[o.tabla].campos.indexOf(c.nombre)<0)TABLAS[o.tabla].campos.push(c.nombre);});
+  if(o.global) TABLAS[o.tabla].global=true;
+});});
+/* usuarios se usa global en Panel y por negocio en Administración:
+   el registro lleva negocio_id ("" = general) y el filtro decide. */
+TABLAS.usuarios.global=false;
+
+/* ============ Estado y demo local ============ */
+const LS_DATOS="saldova-cloudflare-datos", LS_URL="saldova-cloudflare-url-script";
+let db=cargarLocal()||datosDemo();
+let negocioActivo=null, moduloActivo="inicio", opcionActiva=null, rolActual="general", usuarioActual="";
+let carrito=[], menuDerechoVisible=true, actividadSesion=[];
+function hoy(){return new Date().toISOString().slice(0,10);}
 function datosDemo(){
-  return {
-    negocios:[
-      {id:"n1",nombre:"MIPYME Ejemplo S.U.R.L",tipo:"MIPYME",nit:"50000000001"},
-      {id:"n2",nombre:"TCP Ejemplo",tipo:"TCP",nit:"00000000002"}
-    ],
-    operaciones:[
-      {id:"o1",negocio:"n1",fecha:"2026-12-01",concepto:"Venta mostrador",tipo:"Ingreso",importe:45200},
-      {id:"o2",negocio:"n1",fecha:"2026-12-03",concepto:"Compra de mercancía",tipo:"Gasto",importe:28100},
-      {id:"o3",negocio:"n1",fecha:"2026-12-10",concepto:"Aporte ONAT Ventas 0114822",tipo:"Aporte ONAT",importe:4520},
-      {id:"o4",negocio:"n2",fecha:"2026-12-05",concepto:"Servicio prestado",tipo:"Ingreso",importe:12000}
-    ],
-    productos:[
-      {id:"p1",negocio:"n1",nombre:"Producto A",precio:850,existencia:40},
-      {id:"p2",negocio:"n1",nombre:"Producto B",precio:1500,existencia:15},
-      {id:"p3",negocio:"n2",nombre:"Servicio C",precio:3000,existencia:999}
-    ],
-    trabajadores:[
-      {id:"t1",negocio:"n1",nombre:"Ana Ejemplo",cargo:"Vendedora",salario:18000},
-      {id:"t2",negocio:"n1",nombre:"Luis Ejemplo",cargo:"Almacenero",salario:16500}
-    ]
-  };
+  const d={}; Object.keys(TABLAS).forEach(function(t){d[t]=[];});
+  d.negocios=[
+    {id:"n-mipyme",negocio_id:"n-mipyme",nombre:"MIPYME Ejemplo S.U.R.L",tipo:"MIPYME",nit:"50000000001",activo:"Sí"},
+    {id:"n-tcp",negocio_id:"n-tcp",nombre:"TCP Ejemplo",tipo:"TCP",nit:"00000000002",activo:"Sí"},
+    {id:"n-pdl",negocio_id:"n-pdl",nombre:"PDL Ejemplo",tipo:"PDL",nit:"00000000003",activo:"Sí"}];
+  d.usuarios=[{id:"u1",negocio_id:"",nombre:"Administrador general (ejemplo)",usuario:"general",rol:"Administrador general",activo:"Sí"},
+    {id:"u2",negocio_id:"n-mipyme",nombre:"Administradora ejemplo",usuario:"admin",rol:"Administrador del negocio",activo:"Sí"}];
+  d.banco_cuentas=[{id:"c1",negocio_id:"n-mipyme",nombre:"Cuenta corriente ejemplo",banco:"BANDEC (ejemplo)",numero:"0000-0000",tipo:"Cuenta",saldo_inicial:10000}];
+  d.banco_operaciones=[
+    {id:"o1",negocio_id:"n-mipyme",fecha:"2026-12-01",concepto:"Venta mostrador (ejemplo)",tipo:"Ingreso",importe:45200,cuenta:"Cuenta corriente ejemplo",referencia:"EJ-1"},
+    {id:"o2",negocio_id:"n-mipyme",fecha:"2026-12-03",concepto:"Compra de mercancía (ejemplo)",tipo:"Gasto",importe:28100,cuenta:"Cuenta corriente ejemplo",referencia:"EJ-2"},
+    {id:"o3",negocio_id:"n-mipyme",fecha:"2026-12-10",concepto:"Aporte ONAT (ejemplo)",tipo:"Aporte ONAT",importe:4520,cuenta:"Cuenta corriente ejemplo",referencia:"EJ-3"},
+    {id:"o4",negocio_id:"n-tcp",fecha:"2026-12-05",concepto:"Servicio prestado (ejemplo)",tipo:"Ingreso",importe:12000,cuenta:"",referencia:"EJ-4"}];
+  d.registro_ingresos=[{id:"r1",negocio_id:"n-tcp",fecha:"2026-12-05",concepto:"Servicio prestado (ejemplo)",importe:12000,referencia:"EJ-4"}];
+  d.registro_gastos=[{id:"r2",negocio_id:"n-tcp",fecha:"2026-12-06",concepto:"Materiales (ejemplo)",importe:3000,referencia:"EJ-5"}];
+  d.productos=[
+    {id:"p1",negocio_id:"n-mipyme",nombre:"Producto A (ejemplo)",precio:850,costo:600,existencia:40,unidad:"u",almacen:"Principal"},
+    {id:"p2",negocio_id:"n-mipyme",nombre:"Producto B (ejemplo)",precio:1500,costo:1000,existencia:15,unidad:"u",almacen:"Principal"},
+    {id:"p3",negocio_id:"n-tcp",nombre:"Servicio C (ejemplo)",precio:3000,costo:0,existencia:999,unidad:"servicio",almacen:""}];
+  d.trabajadores=[
+    {id:"t1",negocio_id:"n-mipyme",nombre:"Ana Ejemplo",cargo:"Vendedora",salario:18000,dias:24,descuento_porciento:5},
+    {id:"t2",negocio_id:"n-mipyme",nombre:"Luis Ejemplo",cargo:"Almacenero",salario:16500,dias:24,descuento_porciento:5}];
+  d.activos_fijos=[{id:"a1",negocio_id:"n-mipyme",nombre:"Equipo ejemplo",fecha_alta:"2026-01-15",valor:120000,vida_anos:10,ubicacion:"Local"}];
+  d.tasas=[{id:"ta1",negocio_id:"n-mipyme",moneda:"USD",tasa:400,fecha:hoy(),fuente:"Ejemplo inventado, edítala"},
+           {id:"ta2",negocio_id:"n-tcp",moneda:"USD",tasa:400,fecha:hoy(),fuente:"Ejemplo inventado, edítala"}];
+  d.clientes=[{id:"cl1",negocio_id:"n-mipyme",nombre:"Cliente Ejemplo",nit:"00000000009",telefono:"",correo:""}];
+  d.onat_aportes=[{id:"ap1",negocio_id:"n-mipyme",fecha:"2026-12-10",aporte:"Ventas (ejemplo)",parrafo:"0114822",importe:4520,referencia:"EJ-3"}];
+  d.pendientes=[{id:"pe1",negocio_id:"n-mipyme",fecha:hoy(),titulo:"Probar la conexión con Google Sheets",detalle:"Datos de ejemplo inventados.",estado:"Pendiente"}];
+  return d;
 }
-function cargarLocal(){ try{return JSON.parse(localStorage.getItem(LS_DATOS));}catch(e){return null;} }
-function guardarLocal(){ localStorage.setItem(LS_DATOS,JSON.stringify(db)); }
-function urlScript(){ return localStorage.getItem(LS_URL)||""; }
-function uid(p){ return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
-function fmt(n){ return Number(n||0).toLocaleString("es-CU",{minimumFractionDigits:2,maximumFractionDigits:2})+" CUP"; }
-function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.style.display="block"; setTimeout(()=>t.style.display="none",3200); }
+function normalizar(d){const out={};Object.keys(TABLAS).forEach(function(t){out[t]=Array.isArray(d&&d[t])?d[t]:[];});
+  Object.keys(d||{}).forEach(function(t){if(!out[t]&&Array.isArray(d[t]))out[t]=d[t];});return out;}
+db=normalizar(db);
+function cargarLocal(){try{return JSON.parse(localStorage.getItem(LS_DATOS));}catch(e){return null;}}
+function guardarLocal(){localStorage.setItem(LS_DATOS,JSON.stringify(db));}
+function urlScript(){return localStorage.getItem(LS_URL)||"";}
+function uid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function fmt(n){return Number(n||0).toLocaleString("es-CU",{minimumFractionDigits:2,maximumFractionDigits:2})+" CUP";}
+function num(n){return Number(n||0).toLocaleString("es-CU",{maximumFractionDigits:2});}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none";},3400);}
+function registrarActividad(texto){actividadSesion.unshift({fecha:new Date().toLocaleString("es-CU"),texto:texto,negocio:negocioActivo||""});}
 
-/* ============ Acceso / navegación ============ */
+/* ============ Negocio, actor y visibilidad ============ */
+function negocio(){return db.negocios.find(function(n){return n.id===negocioActivo;})||null;}
+function actor(){const n=negocio();return n?n.tipo:null;}
+function modulosVisibles(){return MODULOS.filter(function(m){
+  if(m.soloGeneral&&rolActual!=="general")return false;
+  if(m.actores&&m.actores.indexOf(actor())<0)return false;
+  return true;});}
+function opcionesVisibles(m){return m.opciones.filter(function(o){
+  return !o.actores||o.actores.indexOf(actor())>=0;});}
+function modulo(){return MODULOS.find(function(m){return m.id===moduloActivo;});}
+function opcion(){const m=modulo();if(!m)return null;
+  return opcionesVisibles(m).find(function(o){return o.id===opcionActiva;})||opcionesVisibles(m)[0]||null;}
+function delNegocio(tabla){return (db[tabla]||[]).filter(function(r){return r.negocio_id===negocioActivo;});}
+function suma(lista,campo){return lista.reduce(function(s,r){return s+Number(r[campo]||0);},0);}
+
+/* ============ Acceso y navegación ============ */
 function entrar(){
+  usuarioActual=document.getElementById("li-user").value.trim()||"usuario";
+  rolActual=document.getElementById("li-rol").value;
+  if(!negocioActivo||!negocio()) negocioActivo=db.negocios[0]?db.negocios[0].id:null;
   document.getElementById("login").style.display="none";
   document.getElementById("app").style.display="block";
+  registrarActividad("Entró "+usuarioActual+" con rol "+rolActual+" (prueba)");
   pintarTodo(); actualizarEstadoConexion();
   if(urlScript()) sincronizar(true);
 }
-function salir(){ location.reload(); }
-document.getElementById("menu").addEventListener("click",e=>{
-  const b=e.target.closest("button[data-v]"); if(!b) return;
-  document.querySelectorAll("#menu button").forEach(x=>x.classList.toggle("act",x===b));
-  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("act",v.id==="v-"+b.dataset.v));
-  document.getElementById("titulo").textContent=b.textContent.replace(/^\S+\s/,"");
-  pintarTodo();
-});
-function cambiarNegocio(){ negocioActivo=document.getElementById("sel-negocio").value; carrito=[]; pintarTodo(); }
-function delNegocio(lista){ return lista.filter(x=>x.negocio===negocioActivo); }
+function salir(){location.reload();}
+function cambiarNegocio(){negocioActivo=document.getElementById("sel-negocio").value;carrito=[];
+  /* Si el módulo/opción abiertos no son de este actor, se vuelve a Inicio:
+     lo de otro actor no se muestra nunca. */
+  if(!modulosVisibles().some(function(m){return m.id===moduloActivo;})){moduloActivo="inicio";opcionActiva=null;}
+  else if(!opcion()||opcion().id!==opcionActiva){opcionActiva=null;}
+  registrarActividad("Cambió al negocio "+(negocio()?negocio().nombre:negocioActivo));
+  pintarTodo();}
+function irModulo(id){moduloActivo=id;opcionActiva=null;pintarTodo();}
+function irOpcion(id){opcionActiva=id;pintarTodo();}
+function alternarMenuDerecho(){menuDerechoVisible=!menuDerechoVisible;
+  document.getElementById("btn-ojo").textContent=menuDerechoVisible?"👁":"🙈";pintarTodo();}
 
-/* ============ Pintar ============ */
 function pintarTodo(){
   const sel=document.getElementById("sel-negocio");
-  sel.innerHTML=db.negocios.map(n=>`<option value="${n.id}" ${n.id===negocioActivo?"selected":""}>${esc(n.nombre)} (${esc(n.tipo)})</option>`).join("");
-  const ops=delNegocio(db.operaciones);
-  const ing=suma(ops.filter(o=>o.tipo==="Ingreso")), gas=suma(ops.filter(o=>o.tipo==="Gasto")), apo=suma(ops.filter(o=>o.tipo==="Aporte ONAT"));
-  const inv=delNegocio(db.productos).reduce((s,p)=>s+Number(p.precio)*Number(p.existencia),0);
-  document.getElementById("kpis").innerHTML=[
-    ["Ingresos",fmt(ing)],["Gastos",fmt(gas)],["Utilidad (prueba)",fmt(ing-gas)],["Valor inventario",fmt(inv)]
-  ].map(([t,v])=>`<div class="card kpi"><div class="t">${t}</div><div class="v">${v}</div></div>`).join("");
-  const max=Math.max(ing,gas,1);
-  document.getElementById("grafico").innerHTML=
-    `<p>Ingresos</p><div class="bar"><i style="width:${ing/max*100}%"></i></div>
-     <p>Gastos</p><div class="bar"><i style="width:${gas/max*100}%;background:#e07a3f"></i></div>
-     <p style="color:var(--mut)">Guía 15%: utilidad meta ${fmt(ing*0.15)} · actual ${ing?((ing-gas)/ing*100).toFixed(1):0}%</p>`;
-  document.getElementById("ultimas").innerHTML=tablaOps(ops.slice(-5).reverse(),false);
-  document.getElementById("tabla-operaciones").innerHTML=tablaOps(ops,true);
-  document.getElementById("onat-kpis").innerHTML=[
-    ["Aportes registrados",fmt(apo)],["Operaciones ONAT",ops.filter(o=>o.tipo==="Aporte ONAT").length]
-  ].map(([t,v])=>`<div class="card kpi"><div class="t">${t}</div><div class="v">${v}</div></div>`).join("");
-  document.getElementById("onat-tabla").innerHTML=tablaOps(ops.filter(o=>o.tipo==="Aporte ONAT"),false);
-  document.getElementById("tabla-trabajadores").innerHTML=
-    `<table><tr><th>Nombre</th><th>Cargo</th><th class="num">Salario</th><th></th></tr>`+
-    delNegocio(db.trabajadores).map(t=>`<tr><td>${esc(t.nombre)}</td><td>${esc(t.cargo)}</td><td class="num">${fmt(t.salario)}</td>
-      <td><button class="btn sec sm" onclick="formTrabajador('${t.id}')">Editar</button>
-      <button class="btn danger sm" onclick="borrar('trabajadores','${t.id}')">Borrar</button></td></tr>`).join("")+"</table>";
-  document.getElementById("tabla-productos").innerHTML=
-    `<table><tr><th>Producto</th><th class="num">Precio</th><th class="num">Existencia</th><th class="num">Valor</th><th></th></tr>`+
-    delNegocio(db.productos).map(p=>`<tr><td>${esc(p.nombre)}</td><td class="num">${fmt(p.precio)}</td><td class="num">${p.existencia}</td>
-      <td class="num">${fmt(p.precio*p.existencia)}</td>
-      <td><button class="btn sec sm" onclick="formProducto('${p.id}')">Editar</button>
-      <button class="btn danger sm" onclick="borrar('productos','${p.id}')">Borrar</button></td></tr>`).join("")+"</table>";
-  document.getElementById("pos-productos").innerHTML=delNegocio(db.productos).map(p=>
-    `<div class="row sp" style="padding:.45rem 0;border-bottom:1px solid var(--line)">
-       <span>${esc(p.nombre)} · ${fmt(p.precio)} · quedan ${p.existencia}</span>
-       <button class="btn sm" onclick="alCarrito('${p.id}')">Añadir</button></div>`).join("")||"<p>Sin productos.</p>";
-  pintarCarrito();
-  document.getElementById("tabla-asientos").innerHTML=
-    `<table><tr><th>Fecha</th><th>Concepto</th><th>Cuenta Debe</th><th>Cuenta Haber</th><th class="num">Importe</th></tr>`+
-    ops.map(o=>{const c=o.tipo==="Ingreso"?["110 Banco","900 Ventas"]:o.tipo==="Aporte ONAT"?["440 Aportes por pagar","110 Banco"]:["800 Gastos","110 Banco"];
-      return `<tr><td>${esc(o.fecha)}</td><td>${esc(o.concepto)}</td><td>${c[0]}</td><td>${c[1]}</td><td class="num">${fmt(o.importe)}</td></tr>`;}).join("")+"</table>";
-  document.getElementById("tabla-negocios").innerHTML=
-    `<table><tr><th>Nombre</th><th>Tipo</th><th>NIT</th><th></th></tr>`+
-    db.negocios.map(n=>`<tr><td>${esc(n.nombre)}</td><td>${esc(n.tipo)}</td><td>${esc(n.nit)}</td>
-      <td><button class="btn sec sm" onclick="formNegocio('${n.id}')">Editar</button>
-      <button class="btn danger sm" onclick="borrar('negocios','${n.id}')">Borrar</button></td></tr>`).join("")+"</table>";
-  document.getElementById("url-script").value=urlScript();
-  document.getElementById("codigo-gs").textContent=CODIGO_GS;
+  sel.innerHTML=db.negocios.map(function(n){return '<option value="'+esc(n.id)+'"'+(n.id===negocioActivo?" selected":"")+">"+esc(n.nombre)+" ("+esc(n.tipo)+")</option>";}).join("");
+  const n=negocio();
+  document.getElementById("actor-actual").innerHTML=n?
+    esc(n.nombre)+'<br><span class="badge actor">'+esc(n.tipo)+'</span> <span class="badge prueba">PRUEBA</span>':"Sin negocio";
+  const mods=modulosVisibles();
+  if(!mods.some(function(m){return m.id===moduloActivo;})){moduloActivo="inicio";opcionActiva=null;}
+  document.getElementById("menu").innerHTML=mods.map(function(m){
+    return '<button class="'+(m.id===moduloActivo?"act":"")+'" onclick="irModulo(\''+m.id+'\')">'+esc(m.label)+"</button>";}).join("");
+  const m=modulo(), o=opcion();
+  if(o) opcionActiva=o.id;
+  document.getElementById("titulo").textContent=m?m.label.replace(/^\S+\s/,""):"";
+  const md=document.getElementById("menuderecho");
+  md.style.display=menuDerechoVisible?"":"none";
+  md.innerHTML=m?'<div class="card"><h4>Opciones</h4>'+opcionesVisibles(m).map(function(x){
+    return '<button class="op '+(o&&x.id===o.id?"act":"")+'" onclick="irOpcion(\''+x.id+'\')">'+esc(x.label)+"</button>";}).join("")+"</div>":"";
+  const cont=document.getElementById("contenido");
+  if(!n){cont.innerHTML='<div class="card"><h3>Sin negocios</h3><p>Crea un negocio en el Panel (rol general) para empezar la prueba.</p></div>';return;}
+  if(!o){cont.innerHTML='<div class="card">Este módulo no tiene opciones para el actor '+esc(actor())+".</div>";return;}
+  if(o.tipo==="nd") cont.innerHTML=vistaNoDisp(o);
+  else if(o.tipo==="crud") cont.innerHTML=vistaCrud(o);
+  else cont.innerHTML=CALC[o.fn]?CALC[o.fn](o):'<div class="card">Cálculo no definido: '+esc(o.fn)+"</div>";
+  if(o.tipo==="calc"&&CALC[o.fn+"_init"]) CALC[o.fn+"_init"](o);
 }
-function suma(l){ return l.reduce((s,o)=>s+Number(o.importe||0),0); }
-function tablaOps(ops,acciones){
-  if(!ops.length) return "<p style='color:var(--mut)'>Sin operaciones.</p>";
-  return `<table><tr><th>Fecha</th><th>Concepto</th><th>Tipo</th><th class="num">Importe</th>${acciones?"<th></th>":""}</tr>`+
-    ops.map(o=>`<tr><td>${esc(o.fecha)}</td><td>${esc(o.concepto)}</td><td>${esc(o.tipo)}</td><td class="num">${fmt(o.importe)}</td>
-    ${acciones?`<td><button class="btn sec sm" onclick="formOperacion('${o.id}')">Editar</button>
-    <button class="btn danger sm" onclick="borrar('operaciones','${o.id}')">Borrar</button></td>`:""}</tr>`).join("")+"</table>";
+function vistaNoDisp(o){
+  return '<div class="card"><h3 style="margin-top:0">'+esc(o.label)+'</h3>'+
+    '<div class="nodisp"><strong>'+NO_DISP+".</strong><br>"+esc(o.motivo||"")+"</div>"+
+    '<p class="mut">Se muestra marcado para que sepas que existe en Saldova; aquí no se finge que funciona.</p></div>';
 }
 
-/* ============ CRUD ============ */
-function abrirModal(html){ document.getElementById("modal-box").innerHTML=html; document.getElementById("modal").classList.add("open"); }
-function cerrarModal(){ document.getElementById("modal").classList.remove("open"); }
-function formBase(titulo,campos,onsubmit){
-  abrirModal(`<h3 style="margin-top:0">${titulo}</h3><form id="f">${campos}
-    <div class="row" style="margin-top:1rem"><button class="btn" type="submit">Guardar</button>
-    <button class="btn sec" type="button" onclick="cerrarModal()">Cancelar</button></div></form>`);
-  document.getElementById("f").onsubmit=e=>{e.preventDefault();onsubmit(new FormData(e.target));cerrarModal();};
+/* ============ CRUD genérico ============ */
+let busquedas={};
+function registrosDe(o){
+  if(o.global) return db[o.tabla]||[];
+  if(o.tabla==="usuarios"&&moduloActivo==="admin-negocio")
+    return (db.usuarios||[]).filter(function(r){return r.negocio_id===negocioActivo;});
+  return delNegocio(o.tabla);
 }
-function guardar(tabla,obj){
-  const i=db[tabla].findIndex(x=>x.id===obj.id);
-  if(i>=0) db[tabla][i]=obj; else db[tabla].push(obj);
-  guardarLocal(); pintarTodo(); enviarASheets(tabla,obj,"guardar");
+function vistaCrud(o){
+  const q=(busquedas[o.tabla+o.id]||"").toLowerCase();
+  let regs=registrosDe(o);
+  if(q) regs=regs.filter(function(r){return o.camposParsed.some(function(c){
+    return String(r[c.nombre]==null?"":r[c.nombre]).toLowerCase().indexOf(q)>=0;});});
+  const cab=o.camposParsed.map(function(c){
+    return '<th class="'+(c.tipo==="numero"?"num":"")+'">'+esc(etiqueta(c.nombre))+"</th>";}).join("");
+  const filas=regs.map(function(r){
+    return "<tr>"+o.camposParsed.map(function(c){
+      const v=r[c.nombre];
+      return '<td class="'+(c.tipo==="numero"?"num":"")+'">'+esc(c.tipo==="numero"?num(v):v)+"</td>";}).join("")+
+      '<td style="white-space:nowrap"><button class="btn sec sm" onclick="formCrud(\''+o.id+'\',\''+esc(r.id)+'\')">Editar</button> '+
+      '<button class="btn danger sm" onclick="borrarCrud(\''+o.id+'\',\''+esc(r.id)+'\')">Borrar</button></td></tr>';}).join("");
+  return '<div class="card"><div class="row sp"><h3 style="margin:0">'+esc(o.label)+
+    ' <span class="badge prueba">PRUEBA</span></h3>'+
+    '<button class="btn sm" onclick="formCrud(\''+o.id+'\')">+ Nuevo</button></div>'+
+    '<p class="mut" style="font-size:.85rem">Tabla Sheets: <code>'+esc(o.tabla)+"</code>"+
+    (o.global?" (todos los negocios; Panel limitado)":" · solo registros de este negocio (negocio_id)")+"</p>"+
+    '<input placeholder="Buscar…" value="'+esc(busquedas[o.tabla+o.id]||"")+'" oninput="buscarCrud(\''+o.id+'\',this.value)">'+
+    '<div class="scroll" style="margin-top:.8rem">'+(regs.length?
+      "<table><tr>"+cab+"<th></th></tr>"+filas+"</table>":
+      '<p class="mut">Sin registros'+(q?" para esa búsqueda":"")+".</p>")+"</div></div>";
 }
-function borrar(tabla,id){
-  if(!confirm("¿Borrar este registro de prueba?")) return;
-  db[tabla]=db[tabla].filter(x=>x.id!==id);
-  if(tabla==="negocios"&&negocioActivo===id) negocioActivo=db.negocios[0]?.id||null;
-  guardarLocal(); pintarTodo(); enviarASheets(tabla,{id},"borrar");
+function etiqueta(nombre){return nombre.replace(/_/g," ").replace(/^\w/,function(c){return c.toUpperCase();});}
+function buscarCrud(opcionId,valor){const o=opcion();busquedas[o.tabla+opcionId]=valor;
+  const pos=document.activeElement; pintarTodo();
+  const inp=document.querySelector("#contenido input[placeholder='Buscar…']");
+  if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}}
+function abrirModal(html){document.getElementById("modal-box").innerHTML=html;
+  document.getElementById("modal").classList.add("open");}
+function cerrarModal(){document.getElementById("modal").classList.remove("open");}
+function formCrud(opcionId,id){
+  const o=opcionesVisibles(modulo()).find(function(x){return x.id===opcionId;});
+  const actual=id?(db[o.tabla]||[]).find(function(r){return r.id===id;}):null;
+  if(id&&!actual){toast("Registro no encontrado.");return;}
+  if(actual&&!o.global&&actual.negocio_id!==negocioActivo){toast("Ese registro es de otro negocio.");return;}
+  const campos=o.camposParsed.map(function(c){
+    const v=actual?actual[c.nombre]:"";
+    let input;
+    if(c.tipo==="select") input='<select name="'+c.nombre+'">'+c.opciones.map(function(op){
+      return '<option'+(op===v?" selected":"")+">"+esc(op)+"</option>";}).join("")+"</select>";
+    else if(c.tipo==="textarea") input='<textarea name="'+c.nombre+'" rows="3">'+esc(v)+"</textarea>";
+    else if(c.tipo==="fecha") input='<input name="'+c.nombre+'" type="date" value="'+esc(v||hoy())+'">';
+    else if(c.tipo==="numero") input='<input name="'+c.nombre+'" type="number" step="any" value="'+esc(v)+'">';
+    else input='<input name="'+c.nombre+'" value="'+esc(v)+'">';
+    return "<label>"+esc(etiqueta(c.nombre))+"</label>"+input;}).join("");
+  abrirModal('<h3 style="margin-top:0">'+(id?"Editar":"Nuevo")+" · "+esc(o.label)+'</h3><form id="f-crud">'+campos+
+    '<div class="row" style="margin-top:1rem"><button class="btn" type="submit">Guardar</button>'+
+    '<button class="btn sec" type="button" onclick="cerrarModal()">Cancelar</button></div></form>');
+  document.getElementById("f-crud").onsubmit=function(e){
+    e.preventDefault();
+    const f=new FormData(e.target);
+    const reg=actual?Object.assign({},actual):{id:uid("r")};
+    o.camposParsed.forEach(function(c){
+      reg[c.nombre]=c.tipo==="numero"?Number(f.get(c.nombre)||0):String(f.get(c.nombre)||"");});
+    if(o.tabla==="negocios") reg.negocio_id=reg.id;
+    else if(o.global) reg.negocio_id=reg.negocio_id||"";
+    else reg.negocio_id=negocioActivo;
+    guardarRegistro(o.tabla,reg);
+    cerrarModal(); pintarTodo();
+    toast("Guardado en "+(urlScript()?"Google Sheets":"demo local")+" (prueba).");
+  };
 }
-function formNegocio(id){
-  const n=db.negocios.find(x=>x.id===id)||{id:uid("n"),nombre:"",tipo:"MIPYME",nit:""};
-  formBase(id?"Editar negocio":"Nuevo negocio",`
-    <label>Nombre</label><input name="nombre" required value="${esc(n.nombre)}">
-    <label>Tipo de actor</label><select name="tipo">${["TCP","MIPYME","PDL"].map(t=>`<option ${t===n.tipo?"selected":""}>${t}</option>`).join("")}</select>
-    <label>NIT</label><input name="nit" value="${esc(n.nit)}">`,
-    f=>guardar("negocios",{id:n.id,nombre:f.get("nombre"),tipo:f.get("tipo"),nit:f.get("nit")}));
+function guardarRegistro(tabla,reg){
+  if(!db[tabla])db[tabla]=[];
+  const i=db[tabla].findIndex(function(r){return r.id===reg.id;});
+  if(i>=0)db[tabla][i]=reg;else db[tabla].push(reg);
+  guardarLocal(); registrarActividad((i>=0?"Editó":"Creó")+" registro en "+tabla);
+  enviarASheets({accion:"guardar",tabla:tabla,columnas:TABLAS[tabla]?TABLAS[tabla].campos:Object.keys(reg),registro:reg});
 }
-function formOperacion(id){
-  const o=db.operaciones.find(x=>x.id===id)||{id:uid("o"),negocio:negocioActivo,fecha:new Date().toISOString().slice(0,10),concepto:"",tipo:"Ingreso",importe:""};
-  formBase(id?"Editar operación":"Nueva operación",`
-    <label>Fecha</label><input name="fecha" type="date" required value="${esc(o.fecha)}">
-    <label>Concepto</label><input name="concepto" required value="${esc(o.concepto)}">
-    <label>Tipo</label><select name="tipo">${["Ingreso","Gasto","Aporte ONAT"].map(t=>`<option ${t===o.tipo?"selected":""}>${t}</option>`).join("")}</select>
-    <label>Importe CUP</label><input name="importe" type="number" step="0.01" min="0" required value="${o.importe}">`,
-    f=>guardar("operaciones",{id:o.id,negocio:o.negocio,fecha:f.get("fecha"),concepto:f.get("concepto"),tipo:f.get("tipo"),importe:Number(f.get("importe"))}));
+function borrarCrud(opcionId,id){
+  const o=opcionesVisibles(modulo()).find(function(x){return x.id===opcionId;});
+  const reg=(db[o.tabla]||[]).find(function(r){return r.id===id;});
+  if(!reg)return;
+  if(!o.global&&reg.negocio_id!==negocioActivo){toast("Ese registro es de otro negocio.");return;}
+  if(o.tabla==="negocios"){
+    const nombre=prompt("Para borrar el negocio de prueba escribe su nombre exacto:\n"+reg.nombre);
+    if(nombre!==reg.nombre){toast("No se borró: el nombre no coincide.");return;}
+  } else if(!confirm("¿Borrar este registro de prueba?")) return;
+  db[o.tabla]=db[o.tabla].filter(function(r){return r.id!==id;});
+  if(o.tabla==="negocios"&&negocioActivo===id)negocioActivo=db.negocios[0]?db.negocios[0].id:null;
+  guardarLocal(); registrarActividad("Borró registro en "+o.tabla);
+  enviarASheets({accion:"borrar",tabla:o.tabla,id:id});
+  pintarTodo(); toast("Borrado (prueba).");
 }
-function formProducto(id){
-  const p=db.productos.find(x=>x.id===id)||{id:uid("p"),negocio:negocioActivo,nombre:"",precio:"",existencia:0};
-  formBase(id?"Editar producto":"Nuevo producto",`
-    <label>Nombre</label><input name="nombre" required value="${esc(p.nombre)}">
-    <label>Precio CUP</label><input name="precio" type="number" step="0.01" min="0" required value="${p.precio}">
-    <label>Existencia</label><input name="existencia" type="number" step="1" min="0" required value="${p.existencia}">`,
-    f=>guardar("productos",{id:p.id,negocio:p.negocio,nombre:f.get("nombre"),precio:Number(f.get("precio")),existencia:Number(f.get("existencia"))}));
+
+/* ============ Cálculos en el navegador ============ */
+function opsBanco(){return delNegocio("banco_operaciones");}
+function ingresos(){return suma(opsBanco().filter(function(o){return o.tipo==="Ingreso";}),"importe")
+  +suma(delNegocio("registro_ingresos"),"importe");}
+function gastos(){return suma(opsBanco().filter(function(o){return o.tipo==="Gasto";}),"importe")
+  +suma(delNegocio("registro_gastos"),"importe");}
+function aportes(){return suma(delNegocio("onat_aportes"),"importe");}
+function kpisHtml(items){return '<div class="grid g4">'+items.map(function(x){
+  return '<div class="card kpi"><div class="t">'+esc(x[0])+'</div><div class="v">'+esc(x[1])+"</div></div>";}).join("")+"</div>";}
+function guia15Html(ing,gas){
+  const util=ing-gas, meta=ing*0.15, pct=ing?(util/ing*100):0;
+  const falta=meta-util;
+  return '<div class="card"><h3 style="margin-top:0">Guía del 15% <span class="badge prueba">PRUEBA</span></h3>'+
+    "<p>Ingresos "+fmt(ing)+" · Gastos "+fmt(gas)+" · Utilidad "+fmt(util)+" ("+pct.toFixed(1)+"%)</p>"+
+    '<div class="bar"><i style="width:'+Math.max(0,Math.min(100,pct/15*100))+'%"></i></div>'+
+    "<p><strong>Cuánto falta para estar al 15%:</strong> "+
+    (falta>0?"faltan "+fmt(falta)+" de utilidad (ganar más o gastar menos).":"ya estás en o por encima del 15% (sobran "+fmt(-falta)+").")+"</p>"+
+    '<p class="mut">Guía de trabajo de Leonardo (utilidad 15% / gastos 85%); no es una norma ni cambia ningún cálculo fiscal.</p></div>';
 }
-function formTrabajador(id){
-  const t=db.trabajadores.find(x=>x.id===id)||{id:uid("t"),negocio:negocioActivo,nombre:"",cargo:"",salario:""};
-  formBase(id?"Editar trabajador":"Nuevo trabajador",`
-    <label>Nombre</label><input name="nombre" required value="${esc(t.nombre)}">
-    <label>Cargo</label><input name="cargo" value="${esc(t.cargo)}">
-    <label>Salario CUP</label><input name="salario" type="number" step="0.01" min="0" required value="${t.salario}">`,
-    f=>guardar("trabajadores",{id:t.id,negocio:t.negocio,nombre:f.get("nombre"),cargo:f.get("cargo"),salario:Number(f.get("salario"))}));
-}
+const CALC={
+resumenInicio:function(){
+  const ing=ingresos(),gas=gastos();
+  const inv=delNegocio("productos").reduce(function(s,p){return s+Number(p.precio||0)*Number(p.existencia||0);},0);
+  const max=Math.max(ing,gas,1);
+  return kpisHtml([["Ingresos",fmt(ing)],["Gastos",fmt(gas)],["Utilidad (prueba)",fmt(ing-gas)],
+    ["Aportes ONAT registrados",fmt(aportes())],["Valor inventario (precio)",fmt(inv)],
+    ["Trabajadores",String(delNegocio("trabajadores").length)],
+    ["Productos",String(delNegocio("productos").length)],["Actor",actor()]])+
+    '<div class="grid g2" style="margin-top:1rem"><div class="card"><h3 style="margin-top:0">Ingresos vs gastos</h3>'+
+    '<p>Ingresos</p><div class="bar"><i style="width:'+(ing/max*100)+'%"></i></div>'+
+    '<p>Gastos</p><div class="bar"><i style="width:'+(gas/max*100)+'%;background:#e07a3f"></i></div></div>'+
+    guia15Html(ing,gas)+"</div>"+
+    '<p class="mut">Indicadores calculados en el navegador desde Banco'+(actor()==="TCP"?" y el Registro de Ingresos y Gastos":"")+" de este negocio. Prueba, sin cálculo fiscal real.</p>";
+},
+guia15:function(){return guia15Html(ingresos(),gastos())+
+  (actor()==="TCP"?'<p class="mut">TCP: emparejamiento mensual de la guía.</p>':
+   '<p class="mut">MIPYME/PDL: la guía también se mira por trimestre (módulo Trimestre).</p>');},
+ultimasOps:function(){
+  const ops=opsBanco().slice().sort(function(a,b){return String(b.fecha).localeCompare(String(a.fecha));}).slice(0,10);
+  return '<div class="card"><h3 style="margin-top:0">Últimas operaciones de Banco</h3>'+
+    (ops.length?"<table><tr><th>Fecha</th><th>Concepto</th><th>Tipo</th><th class='num'>Importe</th></tr>"+
+      ops.map(function(o){return "<tr><td>"+esc(o.fecha)+"</td><td>"+esc(o.concepto)+"</td><td>"+esc(o.tipo)+
+        "</td><td class='num'>"+fmt(o.importe)+"</td></tr>";}).join("")+"</table>":
+      '<p class="mut">Sin operaciones en este negocio.</p>')+"</div>";
+},
+estadoPanel:function(){
+  const total=Object.keys(TABLAS).reduce(function(s,t){return s+(db[t]||[]).length;},0);
+  return '<div class="card"><h3 style="margin-top:0">Panel (limitado en Cloudflare) <span class="badge prueba">PRUEBA</span></h3>'+
+    "<p>Solo lo ve el administrador general. Aquí gestiona negocios y usuarios de la prueba y ve el estado; "+
+    "el servidor MySQL, el instalador y el puente son de Saldova v708 en PC.</p>"+
+    kpisHtml([["Negocios",String(db.negocios.length)],["Usuarios",String((db.usuarios||[]).length)],
+      ["Registros totales",String(total)],["Conexión",urlScript()?"Google Sheets":"Demo local"]])+"</div>";
+},
+datosNegocio:function(){const n=negocio();
+  return '<div class="card"><h3 style="margin-top:0">Datos del negocio</h3>'+
+  "<table><tr><th>Nombre</th><td>"+esc(n.nombre)+"</td></tr>"+
+  "<tr><th>Tipo de actor</th><td>"+esc(n.tipo)+"</td></tr>"+
+  "<tr><th>NIT</th><td>"+esc(n.nit)+"</td></tr>"+
+  "<tr><th>negocio_id</th><td><code>"+esc(n.id)+"</code></td></tr></table>"+
+  '<p class="mut">El tipo de actor manda qué módulos y opciones se ven: lo de otro actor no sale. '+
+  "Cambiar nombre/tipo/NIT se hace en Panel → Negocios (rol general).</p></div>";},
+respaldoJson:function(){
+  return '<div class="card"><h3 style="margin-top:0">Respaldo JSON de la prueba</h3>'+
+  "<p>Descarga todos los datos de la prueba (demo local o lo sincronizado) como JSON desde el navegador.</p>"+
+  '<button class="btn" onclick="descargar(\'saldova-cloudflare-prueba.json\',JSON.stringify(db,null,2),\'application/json\')">Descargar JSON</button>'+
+  '<p class="mut">No es una salva de Saldova v708 ni sirve para restaurarla.</p></div>';},
+resumenRegistro:function(){
+  const ing=suma(delNegocio("registro_ingresos"),"importe"),gas=suma(delNegocio("registro_gastos"),"importe");
+  return kpisHtml([["Ingresos del registro",fmt(ing)],["Gastos del registro",fmt(gas)],["Diferencia",fmt(ing-gas)]])+
+    '<div style="margin-top:1rem">'+guia15Html(ing,gas)+"</div>"+
+    '<p class="mut">Solo TCP: este módulo no aparece en negocios MIPYME ni PDL.</p>';},
+balanceComprobacion:function(){
+  const porCuenta={};
+  delNegocio("asientos").forEach(function(a){
+    porCuenta[a.cuenta_debe]=(porCuenta[a.cuenta_debe]||0)+Number(a.importe||0);
+    porCuenta[a.cuenta_haber]=(porCuenta[a.cuenta_haber]||0)-Number(a.importe||0);});
+  const filas=Object.keys(porCuenta).sort().map(function(c){
+    const v=porCuenta[c];
+    return "<tr><td>"+esc(c)+"</td><td class='num'>"+(v>0?fmt(v):"")+"</td><td class='num'>"+(v<0?fmt(-v):"")+"</td></tr>";}).join("");
+  return '<div class="card"><h3 style="margin-top:0">Balance de comprobación (desde asientos)</h3>'+
+    (filas?"<table><tr><th>Cuenta</th><th class='num'>Debe</th><th class='num'>Haber</th></tr>"+filas+"</table>":
+     '<p class="mut">Sin asientos en este negocio.</p>')+
+    '<p class="mut">Cálculo simple de prueba; sin dinámica NCIF real.</p></div>';},
+valorizacion:function(){
+  const ps=delNegocio("productos");
+  const totalPrecio=ps.reduce(function(s,p){return s+Number(p.precio||0)*Number(p.existencia||0);},0);
+  const totalCosto=ps.reduce(function(s,p){return s+Number(p.costo||0)*Number(p.existencia||0);},0);
+  return kpisHtml([["Productos",String(ps.length)],["Valor a precio",fmt(totalPrecio)],["Valor a costo",fmt(totalCosto)]])+
+    '<div class="card" style="margin-top:1rem"><div class="scroll"><table><tr><th>Producto</th><th class="num">Existencia</th><th class="num">Precio</th><th class="num">Valor</th></tr>'+
+    ps.map(function(p){return "<tr><td>"+esc(p.nombre)+"</td><td class='num'>"+num(p.existencia)+
+      "</td><td class='num'>"+fmt(p.precio)+"</td><td class='num'>"+fmt(Number(p.precio||0)*Number(p.existencia||0))+"</td></tr>";}).join("")+
+    "</table></div></div>";},
+prenomina:function(){
+  const ts=delNegocio("trabajadores");
+  let total=0;
+  const filas=ts.map(function(t){
+    const bruto=Number(t.salario||0)*Number(t.dias||0)/24;
+    const desc=bruto*Number(t.descuento_porciento||0)/100;
+    const neto=bruto-desc; total+=neto;
+    return "<tr><td>"+esc(t.nombre)+"</td><td>"+esc(t.cargo)+"</td><td class='num'>"+fmt(t.salario)+
+      "</td><td class='num'>"+num(t.dias)+"</td><td class='num'>"+fmt(bruto)+"</td><td class='num'>"+fmt(desc)+
+      "</td><td class='num'><strong>"+fmt(neto)+"</strong></td></tr>";}).join("");
+  return '<div class="card"><h3 style="margin-top:0">Prenómina (cálculo simple de prueba)</h3>'+
+    '<div class="scroll"><table><tr><th>Trabajador</th><th>Cargo</th><th class="num">Salario</th><th class="num">Días</th><th class="num">Bruto</th><th class="num">Descuento</th><th class="num">Neto</th></tr>'+
+    filas+'</table></div><p><strong>Total neto: '+fmt(total)+"</strong></p>"+
+    '<p class="mut">Bruto = salario × días/24 y descuento = % tecleado en cada trabajador. Es una prueba: no aplica normas de nómina, seguridad social ni impuestos reales (eso es Saldova v708 con la Gaceta).</p></div>';},
+nominaSocios:function(){
+  return '<div class="card"><h3 style="margin-top:0">Nómina de socios (utilidades)</h3>'+
+  '<label>Utilidad a repartir (CUP)</label><input id="ns-utilidad" type="number" step="any" value="'+Math.max(0,ingresos()-gastos())+'">'+
+  '<label>Número de socios</label><input id="ns-socios" type="number" step="1" min="1" value="2">'+
+  '<div class="row" style="margin-top:.8rem"><button class="btn" onclick="calcSocios()">Calcular reparto</button></div>'+
+  '<p id="ns-resultado" style="font-weight:700"></p>'+
+  '<p class="mut">Las utilidades no son gasto ni llevan descuentos de salario. Reparto en partes iguales de prueba; el cálculo fiscal real es de Saldova v708.</p></div>';},
+posVender:function(){
+  const ps=delNegocio("productos");
+  return '<div class="grid g2"><div class="card"><h3 style="margin-top:0">Productos a la venta</h3>'+
+    (ps.length?ps.map(function(p){
+      return '<div class="row sp" style="padding:.45rem 0;border-bottom:1px solid var(--line)"><span>'+
+        esc(p.nombre)+" · "+fmt(p.precio)+" · quedan "+num(p.existencia)+'</span>'+
+        '<button class="btn sm" onclick="alCarrito(\''+esc(p.id)+'\')">Añadir</button></div>';}).join(""):
+      '<p class="mut">Sin productos. Créalos en Inventarios.</p>')+"</div>"+
+    '<div class="card"><h3 style="margin-top:0">Venta actual</h3><div id="pos-carrito"></div>'+
+    '<div class="row sp" style="margin-top:1rem"><strong>Total</strong><strong id="pos-total">0.00 CUP</strong></div>'+
+    '<label>Forma de pago</label><select id="pos-pago"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option></select>'+
+    '<button class="btn" style="width:100%;margin-top:.8rem" onclick="cobrar()">Cobrar</button>'+
+    '<p class="mut">Al cobrar: descuenta existencia, crea la venta y un ingreso en Banco, todo con el negocio_id actual.</p></div></div>';},
+depreciacion:function(){
+  const hoyD=new Date();
+  const filas=delNegocio("activos_fijos").map(function(a){
+    const mensual=Number(a.vida_anos||0)>0?Number(a.valor||0)/(Number(a.vida_anos)*12):0;
+    const alta=new Date(a.fecha_alta||hoy());
+    let meses=(hoyD.getFullYear()-alta.getFullYear())*12+(hoyD.getMonth()-alta.getMonth());
+    if(meses<0)meses=0;
+    const acumulada=Math.min(Number(a.valor||0),mensual*meses);
+    return "<tr><td>"+esc(a.nombre)+"</td><td>"+esc(a.fecha_alta)+"</td><td class='num'>"+fmt(a.valor)+
+      "</td><td class='num'>"+num(a.vida_anos)+"</td><td class='num'>"+fmt(mensual)+
+      "</td><td class='num'>"+fmt(acumulada)+"</td><td class='num'>"+fmt(Number(a.valor||0)-acumulada)+"</td></tr>";}).join("");
+  return '<div class="card"><h3 style="margin-top:0">Depreciación lineal (cálculo de prueba)</h3>'+
+    '<div class="scroll"><table><tr><th>Activo</th><th>Alta</th><th class="num">Valor</th><th class="num">Vida (años)</th><th class="num">Mensual</th><th class="num">Acumulada</th><th class="num">Valor en libros</th></tr>'+
+    filas+'</table></div><p class="mut">Lineal: valor/(vida×12) por mes desde el alta. Sin tasas oficiales ni asientos automáticos.</p></div>';},
+saldosBanco:function(){
+  const cuentas=delNegocio("banco_cuentas"), ops=opsBanco();
+  const filas=cuentas.map(function(c){
+    let saldo=Number(c.saldo_inicial||0);
+    ops.filter(function(o){return o.cuenta===c.nombre;}).forEach(function(o){
+      saldo+=o.tipo==="Ingreso"?Number(o.importe||0):-Number(o.importe||0);});
+    return "<tr><td>"+esc(c.nombre)+"</td><td>"+esc(c.banco)+"</td><td>"+esc(c.tipo)+
+      "</td><td class='num'>"+fmt(c.saldo_inicial)+"</td><td class='num'><strong>"+fmt(saldo)+"</strong></td></tr>";}).join("");
+  const sinCuenta=ops.filter(function(o){return !cuentas.some(function(c){return c.nombre===o.cuenta;});});
+  return '<div class="card"><h3 style="margin-top:0">Saldos por cuenta</h3>'+
+    (filas?'<div class="scroll"><table><tr><th>Cuenta</th><th>Banco</th><th>Tipo</th><th class="num">Saldo inicial</th><th class="num">Saldo calculado</th></tr>'+filas+"</table></div>":
+     '<p class="mut">Sin cuentas. Créalas en «Cuentas y tarjetas».</p>')+
+    (sinCuenta.length?'<p class="mut">'+sinCuenta.length+" operación(es) sin cuenta que coincida por nombre; no entran en ningún saldo.</p>":"")+
+    '<p class="mut">Saldo = inicial + ingresos − gastos/aportes de las operaciones con ese nombre de cuenta.</p></div>';},
+vectorFiscal:function(){
+  const detectados=opsBanco().filter(function(o){return o.tipo==="Aporte ONAT";});
+  const regs=delNegocio("onat_aportes");
+  return kpisHtml([["Aportes registrados",fmt(suma(regs,"importe"))],
+    ["Detectados en Banco",fmt(suma(detectados,"importe"))],
+    ["Actor",actor()]])+
+    '<div class="card" style="margin-top:1rem"><h3 style="margin-top:0">Aportes registrados</h3>'+
+    (regs.length?"<table><tr><th>Fecha</th><th>Aporte</th><th>Párrafo</th><th class='num'>Importe</th></tr>"+
+      regs.map(function(a){return "<tr><td>"+esc(a.fecha)+"</td><td>"+esc(a.aporte)+"</td><td>"+esc(a.parrafo)+
+        "</td><td class='num'>"+fmt(a.importe)+"</td></tr>";}).join("")+"</table>":'<p class="mut">Sin aportes registrados.</p>')+
+    "<h3>Detectados en Banco (tipo «Aporte ONAT»)</h3>"+
+    (detectados.length?"<table><tr><th>Fecha</th><th>Concepto</th><th class='num'>Importe</th></tr>"+
+      detectados.map(function(o){return "<tr><td>"+esc(o.fecha)+"</td><td>"+esc(o.concepto)+
+        "</td><td class='num'>"+fmt(o.importe)+"</td></tr>";}).join("")+"</table>":'<p class="mut">Ninguno.</p>')+
+    '<p class="mut">Prueba: se listan y suman; sin cálculo fiscal real ni detección automática de párrafos (eso es Saldova v708 con la Gaceta).</p></div>';},
+resumenTrimestre:function(){
+  const porTri={};
+  function acum(fecha,ing,gas){
+    if(!fecha)return; const p=String(fecha).split("-"); if(p.length<2)return;
+    const clave=p[0]+"-T"+(Math.floor((Number(p[1])-1)/3)+1);
+    porTri[clave]=porTri[clave]||{ing:0,gas:0}; porTri[clave].ing+=ing; porTri[clave].gas+=gas;}
+  opsBanco().forEach(function(o){
+    if(o.tipo==="Ingreso")acum(o.fecha,Number(o.importe||0),0);
+    if(o.tipo==="Gasto")acum(o.fecha,0,Number(o.importe||0));});
+  delNegocio("registro_ingresos").forEach(function(r){acum(r.fecha,Number(r.importe||0),0);});
+  delNegocio("registro_gastos").forEach(function(r){acum(r.fecha,0,Number(r.importe||0));});
+  const filas=Object.keys(porTri).sort().map(function(k){
+    const t=porTri[k],util=t.ing-t.gas;
+    return "<tr><td>"+esc(k)+"</td><td class='num'>"+fmt(t.ing)+"</td><td class='num'>"+fmt(t.gas)+
+      "</td><td class='num'>"+fmt(util)+"</td><td class='num'>"+(t.ing?(util/t.ing*100).toFixed(1):"0")+"%</td></tr>";}).join("");
+  return '<div class="card"><h3 style="margin-top:0">Resumen por trimestre</h3>'+
+    (filas?"<table><tr><th>Trimestre</th><th class='num'>Ingresos</th><th class='num'>Gastos</th><th class='num'>Utilidad</th><th class='num'>% utilidad</th></tr>"+filas+"</table>":
+     '<p class="mut">Sin operaciones con fecha.</p>')+
+    '<p class="mut">La columna % se compara con la guía del 15% (guía de trabajo, no norma).</p></div>';},
+resumenPrevioCierre:function(){
+  return kpisHtml([["Ingresos",fmt(ingresos())],["Gastos",fmt(gastos())],
+    ["Utilidad (prueba)",fmt(ingresos()-gastos())],["Aportes registrados",fmt(aportes())],
+    ["Pendientes abiertos",String(delNegocio("pendientes").filter(function(p){return p.estado!=="Hecho";}).length)],
+    ["Tareas de cierre pendientes",String(delNegocio("cierre_checklist").filter(function(p){return p.estado!=="Hecho";}).length)]])+
+    '<p class="mut">Resumen previo calculado en el navegador. El cierre que sella es de Saldova v708.</p>';},
+informeIngGastos:function(){
+  const porMes={};
+  function acum(fecha,tipo,imp){const mes=String(fecha||"").slice(0,7);if(!mes)return;
+    porMes[mes]=porMes[mes]||{ing:0,gas:0};porMes[mes][tipo]+=imp;}
+  opsBanco().forEach(function(o){
+    if(o.tipo==="Ingreso")acum(o.fecha,"ing",Number(o.importe||0));
+    if(o.tipo==="Gasto")acum(o.fecha,"gas",Number(o.importe||0));});
+  delNegocio("registro_ingresos").forEach(function(r){acum(r.fecha,"ing",Number(r.importe||0));});
+  delNegocio("registro_gastos").forEach(function(r){acum(r.fecha,"gas",Number(r.importe||0));});
+  const filas=Object.keys(porMes).sort().map(function(m){
+    return "<tr><td>"+esc(m)+"</td><td class='num'>"+fmt(porMes[m].ing)+"</td><td class='num'>"+fmt(porMes[m].gas)+
+      "</td><td class='num'>"+fmt(porMes[m].ing-porMes[m].gas)+"</td></tr>";}).join("");
+  return '<div class="card"><h3 style="margin-top:0">Informe de ingresos y gastos por mes</h3>'+
+    (filas?"<table><tr><th>Mes</th><th class='num'>Ingresos</th><th class='num'>Gastos</th><th class='num'>Diferencia</th></tr>"+filas+"</table>":
+     '<p class="mut">Sin datos.</p>')+"</div>";},
+informeNomina:function(){
+  const ts=delNegocio("trabajadores");
+  const bruto=ts.reduce(function(s,t){return s+Number(t.salario||0)*Number(t.dias||0)/24;},0);
+  return kpisHtml([["Trabajadores",String(ts.length)],["Bruto prenómina",fmt(bruto)],
+    ["Pagos registrados",fmt(suma(delNegocio("nomina_pagos"),"importe"))]])+
+    '<p class="mut">Desde la prenómina simple y los pagos tecleados. Prueba.</p>';},
+exportarCsv:function(){
+  const tablas=Object.keys(TABLAS).sort();
+  return '<div class="card"><h3 style="margin-top:0">Exportar una tabla a CSV</h3>'+
+  '<label>Tabla</label><select id="csv-tabla">'+tablas.map(function(t){return "<option>"+esc(t)+"</option>";}).join("")+"</select>"+
+  '<div class="row" style="margin-top:.8rem"><button class="btn" onclick="exportarCsvAhora()">Descargar CSV</button></div>'+
+  '<p class="mut">Se exportan solo los registros del negocio actual (salvo tablas globales del Panel). Se genera en el navegador.</p></div>';},
+conversor:function(){
+  const ts=delNegocio("tasas");
+  return '<div class="card"><h3 style="margin-top:0">Conversor con tus tasas editables</h3>'+
+  (ts.length?'<label>Tasa</label><select id="cv-tasa">'+ts.map(function(t){
+      return '<option value="'+Number(t.tasa||0)+'">'+esc(t.moneda)+" = "+num(t.tasa)+" CUP ("+esc(t.fecha)+")</option>";}).join("")+"</select>"+
+    '<label>Cantidad en moneda</label><input id="cv-cantidad" type="number" step="any" value="100">'+
+    '<div class="row" style="margin-top:.8rem"><button class="btn" onclick="convertir()">Convertir a CUP</button></div>'+
+    '<p id="cv-resultado" style="font-weight:700"></p>':
+    '<p class="mut">Sin tasas en este negocio. Créalas en «Tasas editables».</p>')+
+  '<p class="mut">Usa solo las tasas que teclees; no consulta tasas oficiales.</p></div>';},
+manualAyuda:function(){
+  return '<div class="card"><h3 style="margin-top:0">Manual de esta prueba</h3><ol>'+
+  "<li>Entra con cualquier usuario; el rol general ve el Panel, los demás no.</li>"+
+  "<li>Arriba eliges el negocio. Cada negocio es TCP, MIPYME o PDL y solo ve sus módulos, opciones y registros (negocio_id).</li>"+
+  "<li>A la izquierda están los módulos; a la derecha, las opciones del módulo abierto. Solo se ve la opción elegida. El ojo oculta ese menú.</li>"+
+  "<li>Las opciones de tabla permiten alta, editar, borrar y buscar. Las de cálculo se hacen en el navegador.</li>"+
+  "<li>Lo que depende de servidor/PHP/MySQL/instalador/puente/archivos locales sale marcado «"+NO_DISP+"».</li>"+
+  "<li>Sin conectar Sheets trabajas en demo local (este navegador). Conéctala en el módulo Google Sheets.</li></ol>"+
+  '<div class="aviso"><strong>Seguridad:</strong> la URL de Apps Script es pública para quien la conozca. Datos inventados, nunca reales.</div></div>';},
+calculoCosto:function(){
+  return '<div class="card"><h3 style="margin-top:0">Cálculo de costo unitario</h3>'+
+  '<label>Materiales (CUP)</label><input id="cc-mat" type="number" step="any" value="0">'+
+  '<label>Mano de obra (CUP)</label><input id="cc-mo" type="number" step="any" value="0">'+
+  '<label>Indirectos (CUP)</label><input id="cc-ind" type="number" step="any" value="0">'+
+  '<label>Unidades producidas</label><input id="cc-uni" type="number" step="any" value="1">'+
+  '<div class="row" style="margin-top:.8rem"><button class="btn" onclick="calcCosto()">Calcular</button></div>'+
+  '<p id="cc-resultado" style="font-weight:700"></p></div>';},
+calculadoraPrecio:function(){
+  return '<div class="card"><h3 style="margin-top:0">Calculadora de precio</h3>'+
+  '<label>Costo unitario (CUP)</label><input id="cp-costo" type="number" step="any" value="100">'+
+  '<label>Margen sobre costo (%)</label><input id="cp-margen" type="number" step="any" value="30">'+
+  '<div class="row" style="margin-top:.8rem"><button class="btn" onclick="calcPrecio()">Calcular</button></div>'+
+  '<p id="cp-resultado" style="font-weight:700"></p>'+
+  '<p class="mut">Precio = costo × (1 + margen/100). Sin impuestos ni topes oficiales.</p></div>';},
+registroActividad:function(){
+  return '<div class="card"><h3 style="margin-top:0">Registro de actividad (esta sesión)</h3>'+
+  (actividadSesion.length?"<table><tr><th>Cuándo</th><th>Qué</th></tr>"+
+    actividadSesion.map(function(a){return "<tr><td>"+esc(a.fecha)+"</td><td>"+esc(a.texto)+"</td></tr>";}).join("")+"</table>":
+    '<p class="mut">Todavía nada en esta sesión.</p>')+
+  '<p class="mut">Solo vive en esta pestaña; la auditoría completa es de Saldova v708.</p></div>';},
+presupuestoVsReal:function(){
+  const planes=delNegocio("planificacion_planes");
+  const ing=ingresos(),gas=gastos();
+  const filas=planes.map(function(p){
+    return "<tr><td>"+esc(p.nombre)+"</td><td>"+esc(p.periodo)+"</td><td class='num'>"+fmt(p.meta_ingresos)+
+      "</td><td class='num'>"+fmt(ing)+"</td><td class='num'>"+fmt(p.meta_gastos)+"</td><td class='num'>"+fmt(gas)+"</td></tr>";}).join("");
+  return '<div class="card"><h3 style="margin-top:0">Presupuesto vs real (totales de la prueba)</h3>'+
+  (filas?'<div class="scroll"><table><tr><th>Plan</th><th>Periodo</th><th class="num">Meta ingresos</th><th class="num">Ingresos reales</th><th class="num">Meta gastos</th><th class="num">Gastos reales</th></tr>'+filas+"</table></div>":
+   '<p class="mut">Sin planes. Créalos en «Planes».</p>')+
+  '<p class="mut">El real es el total acumulado de Banco'+(actor()==="TCP"?" y Registro":"")+", sin filtrar por periodo.</p></div>";},
+guiaFranwe:function(){
+  const ds=delNegocio("franwe_datos");
+  const ing=suma(ds,"ingresos"),gas=suma(ds,"gastos");
+  return guia15Html(ing,gas)+'<p class="mut">Con los datos tecleados en «Datos FRANWE» ('+ds.length+
+    " periodo(s)). Guía de trabajo, no norma.</p>";},
+avisoActividades:function(){
+  return '<div class="card"><h3 style="margin-top:0">Aviso legal</h3>'+
+  '<div class="aviso">Esta prueba solo registra y busca actividades que teclees. '+
+  "Si una actividad está permitida para TCP/MIPYME/PDL se decide por la Gaceta Oficial vigente, no por esta pantalla. "+
+  "El buscador completo con normas citadas es de Saldova v708.</div></div>";},
+conexionSheets:function(){
+  return '<div class="card"><h3 style="margin-top:0">Conectar con Google Sheets</h3>'+
+  "<p>Mientras no conectes tu hoja, Saldova trabaja en <strong>modo demo local</strong> (los datos se guardan solo en este navegador, con ejemplos inventados). Al conectar, si la hoja está vacía se sube lo local; si ya tiene datos, manda la hoja.</p>"+
+  "<ol><li>Crea una hoja de cálculo nueva en Google Sheets (nombre sugerido: <em>Saldova Cloudflare Prueba</em>).</li>"+
+  "<li>En la hoja: menú <strong>Extensiones → Apps Script</strong>.</li>"+
+  "<li>Borra el código que traiga y pega el código de abajo (también está en <code>apps-script/Codigo.gs</code>).</li>"+
+  "<li>Pulsa <strong>Implementar → Nueva implementación → Aplicación web</strong>. Ejecutar como: <em>Yo</em>. Acceso: <em>Cualquier persona</em>.</li>"+
+  "<li>Copia la URL que termina en <code>/exec</code> y pégala aquí:</li></ol>"+
+  '<label>URL de la aplicación web (Apps Script)</label>'+
+  '<input id="url-script" placeholder="https://script.google.com/macros/s/XXXX/exec" value="'+esc(urlScript())+'">'+
+  '<div class="row" style="margin-top:.8rem"><button class="btn" onclick="guardarConexion()">Guardar y probar conexión</button>'+
+  '<button class="btn sec" onclick="desconectar()">Volver a demo local</button></div>'+
+  '<p id="conexion-msg" class="mut"></p>'+
+  '<div class="aviso"><strong>Aviso de seguridad:</strong> esa URL es pública para quien la conozca: cualquiera con ella puede leer y escribir la hoja. Úsala solo con datos inventados de prueba, nunca con datos reales. No sustituye a Saldova v708 ni a su MySQL.</div>'+
+  "<h4>Código para pegar en Apps Script</h4>"+
+  '<button class="btn sec sm" onclick="copiarCodigo()">Copiar código</button>'+
+  '<pre id="codigo-gs"></pre></div>';},
+conexionSheets_init:function(){
+  const pre=document.getElementById("codigo-gs"); if(pre)pre.textContent=CODIGO_GS;},
+tablasSheets:function(){
+  const filas=Object.keys(TABLAS).sort().map(function(t){
+    const total=(db[t]||[]).length, propios=delNegocio(t).length;
+    return "<tr><td><code>"+esc(t)+"</code></td><td>"+esc(TABLAS[t].campos.join(", "))+
+      "</td><td class='num'>"+propios+"</td><td class='num'>"+total+"</td></tr>";}).join("");
+  return '<div class="card"><h3 style="margin-top:0">Tablas (pestañas Sheets) y registros</h3>'+
+  '<p class="mut">Cada tabla es una pestaña que Apps Script crea sola. Todas llevan id y negocio_id.</p>'+
+  '<div class="scroll"><table><tr><th>Tabla</th><th>Columnas</th><th class="num">Este negocio</th><th class="num">Total</th></tr>'+
+  filas+"</table></div></div>";},
+seguridadSheets:function(){
+  return '<div class="card"><h3 style="margin-top:0">Seguridad de esta prueba</h3>'+
+  '<div class="aviso"><strong>La URL /exec de Apps Script es pública para quien la conozca.</strong> '+
+  "No hay contraseñas reales en esta prueba: el acceso acepta cualquier usuario y la separación por negocio_id/actor es de interfaz y de datos, no una barrera de seguridad.</div>"+
+  "<ul><li>Datos inventados siempre; nunca datos reales de negocios, clientes o trabajadores.</li>"+
+  "<li>Si compartes la URL, compartes la hoja entera.</li>"+
+  "<li>Para datos reales: Saldova v708 en tu PC con su MySQL.</li>"+
+  "<li>Al terminar la prueba puedes borrar la hoja y la implementación de Apps Script.</li></ul></div>";}
+};
+CALC.posVender_init=function(){pintarCarrito();};
+
+/* Acciones de los cálculos */
+function calcSocios(){
+  const u=Number(document.getElementById("ns-utilidad").value||0);
+  const s=Math.max(1,Number(document.getElementById("ns-socios").value||1));
+  document.getElementById("ns-resultado").textContent=
+    "A cada socio: "+fmt(u/s)+" (total "+fmt(u)+", sin descuentos)."; }
+function convertir(){
+  const tasa=Number(document.getElementById("cv-tasa").value||0);
+  const cant=Number(document.getElementById("cv-cantidad").value||0);
+  document.getElementById("cv-resultado").textContent=num(cant)+" × "+num(tasa)+" = "+fmt(cant*tasa); }
+function calcCosto(){
+  const total=Number(document.getElementById("cc-mat").value||0)+Number(document.getElementById("cc-mo").value||0)
+    +Number(document.getElementById("cc-ind").value||0);
+  const uni=Math.max(1,Number(document.getElementById("cc-uni").value||1));
+  document.getElementById("cc-resultado").textContent=
+    "Costo total "+fmt(total)+" · costo unitario "+fmt(total/uni); }
+function calcPrecio(){
+  const costo=Number(document.getElementById("cp-costo").value||0);
+  const margen=Number(document.getElementById("cp-margen").value||0);
+  document.getElementById("cp-resultado").textContent=
+    "Precio sugerido: "+fmt(costo*(1+margen/100))+" (ganancia "+fmt(costo*margen/100)+")"; }
+function descargar(nombre,contenido,tipo){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([contenido],{type:tipo}));
+  a.download=nombre; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},2000); }
+function exportarCsvAhora(){
+  const tabla=document.getElementById("csv-tabla").value;
+  const cols=TABLAS[tabla].campos;
+  const regs=TABLAS[tabla].global?(db[tabla]||[]):delNegocio(tabla);
+  const csv=[cols.join(",")].concat(regs.map(function(r){
+    return cols.map(function(c){return '"'+String(r[c]==null?"":r[c]).replace(/"/g,'""')+'"';}).join(",");})).join("\n");
+  descargar(tabla+".csv",csv,"text/csv"); }
 
 /* ============ POS ============ */
 function alCarrito(id){
-  const p=db.productos.find(x=>x.id===id); if(!p) return;
-  const linea=carrito.find(x=>x.id===id);
-  if(linea) linea.cant++; else carrito.push({id,nombre:p.nombre,precio:Number(p.precio),cant:1});
+  const p=(db.productos||[]).find(function(x){return x.id===id&&x.negocio_id===negocioActivo;});
+  if(!p)return;
+  const linea=carrito.find(function(x){return x.id===id;});
+  const enCarrito=linea?linea.cant:0;
+  if(enCarrito>=Number(p.existencia||0)){toast("No queda más existencia de "+p.nombre+".");return;}
+  if(linea)linea.cant++;else carrito.push({id:id,nombre:p.nombre,precio:Number(p.precio||0),cant:1});
   pintarCarrito();
 }
 function pintarCarrito(){
-  document.getElementById("pos-carrito").innerHTML=carrito.length?
-    carrito.map((l,i)=>`<div class="row sp" style="padding:.4rem 0;border-bottom:1px solid var(--line)">
-      <span>${esc(l.nombre)} × ${l.cant}</span><span>${fmt(l.precio*l.cant)}
-      <button class="btn danger sm" onclick="carrito.splice(${i},1);pintarCarrito()">Quitar</button></span></div>`).join("")
-    :"<p style='color:var(--mut)'>Carrito vacío.</p>";
-  document.getElementById("pos-total").textContent=fmt(carrito.reduce((s,l)=>s+l.precio*l.cant,0));
+  const caja=document.getElementById("pos-carrito"); if(!caja)return;
+  caja.innerHTML=carrito.length?carrito.map(function(l,i){
+    return '<div class="row sp" style="padding:.4rem 0;border-bottom:1px solid var(--line)"><span>'+
+      esc(l.nombre)+" × "+l.cant+"</span><span>"+fmt(l.precio*l.cant)+
+      ' <button class="btn danger sm" onclick="carrito.splice('+i+',1);pintarCarrito()">Quitar</button></span></div>';}).join("")
+    :'<p class="mut">Carrito vacío.</p>';
+  document.getElementById("pos-total").textContent=fmt(carrito.reduce(function(s,l){return s+l.precio*l.cant;},0));
 }
 function cobrar(){
-  if(!carrito.length){ toast("El carrito está vacío."); return; }
-  const total=carrito.reduce((s,l)=>s+l.precio*l.cant,0);
-  carrito.forEach(l=>{ const p=db.productos.find(x=>x.id===l.id); if(p) p.existencia=Math.max(0,p.existencia-l.cant); });
-  guardar("operaciones",{id:uid("o"),negocio:negocioActivo,fecha:new Date().toISOString().slice(0,10),
-    concepto:"Venta POS ("+carrito.map(l=>l.nombre+"×"+l.cant).join(", ")+")",tipo:"Ingreso",importe:total});
-  carrito=[]; guardarLocal(); pintarTodo(); toast("Venta cobrada: "+fmt(total));
+  if(!carrito.length){toast("El carrito está vacío.");return;}
+  const total=carrito.reduce(function(s,l){return s+l.precio*l.cant;},0);
+  const detalle=carrito.map(function(l){return l.nombre+"×"+l.cant;}).join(", ");
+  carrito.forEach(function(l){
+    const p=(db.productos||[]).find(function(x){return x.id===l.id;});
+    if(p){p.existencia=Math.max(0,Number(p.existencia||0)-l.cant);guardarRegistro("productos",p);}});
+  guardarRegistro("ventas_pos",{id:uid("v"),negocio_id:negocioActivo,fecha:hoy(),detalle:detalle,
+    total:total,forma_pago:document.getElementById("pos-pago").value});
+  guardarRegistro("banco_operaciones",{id:uid("o"),negocio_id:negocioActivo,fecha:hoy(),
+    concepto:"Venta POS ("+detalle+")",tipo:"Ingreso",importe:total,cuenta:"",referencia:"POS"});
+  carrito=[]; registrarActividad("Cobró venta POS por "+fmt(total));
+  pintarTodo(); toast("Venta cobrada: "+fmt(total)+" (existencia descontada, ingreso creado).");
 }
 
-/* ============ Google Sheets (Apps Script) ============ */
+/* ============ Google Sheets (Apps Script genérico por tabla) ============ */
 function actualizarEstadoConexion(){
   const e=document.getElementById("estado-conexion");
-  if(urlScript()){ e.textContent="Google Sheets"; e.className="badge ok"; }
-  else{ e.textContent="Demo local"; e.className="badge off"; }
+  if(urlScript()){e.textContent="Google Sheets";e.className="badge ok";}
+  else{e.textContent="Demo local";e.className="badge off";}
 }
 async function guardarConexion(){
   const url=document.getElementById("url-script").value.trim();
   const msg=document.getElementById("conexion-msg");
-  if(!url){ msg.textContent="Pega primero la URL /exec de tu Apps Script."; return; }
+  if(!url){msg.textContent="Pega primero la URL /exec de tu Apps Script.";return;}
   localStorage.setItem(LS_URL,url); actualizarEstadoConexion();
   msg.textContent="Probando conexión…";
   const ok=await sincronizar(true);
-  msg.textContent=ok?"✅ Conectado. Tus datos se leen y guardan en Google Sheets."
-                     :"⚠️ No se pudo conectar. Revisa que la implementación sea «Aplicación web», acceso «Cualquier persona», y que la URL termine en /exec.";
+  const msg2=document.getElementById("conexion-msg");
+  if(msg2)msg2.textContent=ok?"✅ Conectado. Tus datos se leen y guardan en Google Sheets (prueba, sin datos reales)."
+    :"⚠️ No se pudo conectar. Revisa que la implementación sea «Aplicación web», acceso «Cualquier persona», y que la URL termine en /exec.";
 }
 function desconectar(){
   localStorage.removeItem(LS_URL); actualizarEstadoConexion();
-  document.getElementById("conexion-msg").textContent="Modo demo local: los datos quedan solo en este navegador.";
-  pintarTodo();
+  registrarActividad("Volvió a demo local");
+  pintarTodo(); toast("Modo demo local: los datos quedan solo en este navegador.");
 }
 async function sincronizar(silencioso){
   const url=urlScript();
-  if(!url){ if(!silencioso) toast("Demo local: conecta Google Sheets en el menú 🔗."); return false; }
+  if(!url){if(!silencioso)toast("Demo local: conecta Google Sheets en su módulo.");return false;}
   try{
-    const r=await fetch(url+"?accion=leer");
-    const datos=await r.json();
-    if(datos && datos.negocios){
-      // Si la hoja está vacía, se sube lo local; si tiene datos, manda la hoja.
-      const vacia=!datos.negocios.length && !datos.operaciones.length;
-      if(vacia){ await fetch(url,{method:"POST",body:JSON.stringify({accion:"volcar",datos:db})}); }
-      else{ db=datos; negocioActivo=db.negocios[0]?.id||null; guardarLocal(); }
-      pintarTodo(); if(!silencioso) toast("Sincronizado con Google Sheets ✅");
-      return true;
+    const r=await fetch(url+"?accion=listar");
+    const resp=await r.json();
+    if(!resp||resp.ok!==true||!resp.datos)throw new Error("respuesta inesperada");
+    const datos=normalizar(resp.datos);
+    const vacia=!datos.negocios.length;
+    if(vacia){
+      /* Hoja vacía: se sube lo local (demo) en un volcado por tabla. */
+      const envio={}; Object.keys(TABLAS).forEach(function(t){envio[t]=db[t]||[];});
+      const r2=await fetch(url,{method:"POST",body:JSON.stringify({accion:"volcado",datos:envio})});
+      const resp2=await r2.json();
+      if(!resp2||resp2.ok!==true)throw new Error("volcado rechazado");
+      registrarActividad("Subió los datos locales a la hoja vacía (volcado)");
+    }else{
+      db=datos;
+      if(!negocio())negocioActivo=db.negocios[0]?db.negocios[0].id:null;
+      guardarLocal(); registrarActividad("Descargó los datos de Google Sheets");
     }
-    throw new Error("respuesta inesperada");
-  }catch(e){ if(!silencioso) toast("No se pudo sincronizar con Google Sheets."); return false; }
+    pintarTodo(); actualizarEstadoConexion();
+    if(!silencioso)toast("Sincronizado con Google Sheets ✅");
+    return true;
+  }catch(e){
+    if(!silencioso)toast("No se pudo sincronizar con Google Sheets.");
+    return false;
+  }
 }
-function enviarASheets(tabla,obj,accion){
-  const url=urlScript(); if(!url) return;
-  fetch(url,{method:"POST",body:JSON.stringify({accion,tabla,registro:obj})})
-    .catch(()=>toast("Guardado local; falló el envío a Google Sheets."));
+function enviarASheets(cuerpo){
+  const url=urlScript(); if(!url)return;
+  fetch(url,{method:"POST",body:JSON.stringify(cuerpo)})
+    .then(function(r){return r.json();})
+    .then(function(resp){if(!resp||resp.ok!==true)toast("Guardado local; Sheets rechazó el cambio.");})
+    .catch(function(){toast("Guardado local; falló el envío a Google Sheets.");});
 }
 function copiarCodigo(){
-  navigator.clipboard.writeText(CODIGO_GS).then(()=>toast("Código copiado. Pégalo en Apps Script."));
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(CODIGO_GS).then(function(){toast("Código copiado. Pégalo en Apps Script.");});
+  else toast("Selecciona el código y cópialo a mano.");
 }
-const CODIGO_GS = `// Saldova Prueba — base de datos en Google Sheets
-// Pega este código en Extensiones → Apps Script de tu hoja,
-// luego Implementar → Nueva implementación → Aplicación web
+const CODIGO_GS = `// Saldova Cloudflare (PRUEBA) — base de datos genérica en Google Sheets
+// Pega este código en Extensiones -> Apps Script de tu hoja de prueba,
+// luego Implementar -> Nueva implementación -> Aplicación web
 // (Ejecutar como: Yo · Acceso: Cualquier persona).
-var TABLAS = {
-  negocios:     ["id","nombre","tipo","nit"],
-  operaciones:  ["id","negocio","fecha","concepto","tipo","importe"],
-  productos:    ["id","negocio","nombre","precio","existencia"],
-  trabajadores: ["id","negocio","nombre","cargo","salario"]
-};
-function hoja(nombre){
+//
+// AVISO DE SEGURIDAD: la URL /exec es pública para quien la conozca.
+// No pongas datos reales en esta prueba. No sustituye a Saldova v708 ni a su MySQL.
+//
+// API genérica por tabla (la pestaña se crea sola si no existe):
+//   GET  ?accion=ping
+//   GET  ?accion=listar                 -> todas las tablas {tabla:[registros]}
+//   GET  ?accion=listar&tabla=productos -> {tabla:"productos",registros:[...]}
+//   POST {accion:"guardar", tabla:"productos", columnas:[...], registro:{id,negocio_id,...}}
+//   POST {accion:"borrar",  tabla:"productos", id:"..."}
+//   POST {accion:"volcado", tabla:"productos", columnas:[...], registros:[...]}
+//   POST {accion:"volcado", datos:{productos:[...], negocios:[...]}}  (varias tablas)
+// Toda tabla lleva como primeras columnas: id, negocio_id.
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function nombreValido_(tabla) {
+  return typeof tabla === "string" && /^[a-z][a-z0-9_]{0,60}$/.test(tabla);
+}
+
+function hoja_(tabla, columnas) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var h = ss.getSheetByName(nombre);
-  if(!h){ h = ss.insertSheet(nombre); h.appendRow(TABLAS[nombre]); }
+  var h = ss.getSheetByName(tabla);
+  if (!h) {
+    h = ss.insertSheet(tabla);
+    var cols = columnas && columnas.length ? columnas.slice() : ["id", "negocio_id"];
+    if (cols.indexOf("id") < 0) cols.unshift("id");
+    if (cols.indexOf("negocio_id") < 0) cols.splice(1, 0, "negocio_id");
+    h.appendRow(cols);
+    h.setFrozenRows(1);
+  } else if (columnas && columnas.length) {
+    // Añade al final cualquier columna nueva que aún no exista.
+    var actuales = encabezados_(h);
+    var nuevas = columnas.filter(function (c) { return actuales.indexOf(c) < 0; });
+    if (nuevas.length) {
+      h.getRange(1, actuales.length + 1, 1, nuevas.length).setValues([nuevas]);
+    }
+  }
   return h;
 }
-function leerTabla(nombre){
-  var h = hoja(nombre), cols = TABLAS[nombre];
-  var filas = h.getDataRange().getValues(), out = [];
-  for(var i=1;i<filas.length;i++){
-    if(!filas[i][0]) continue;
-    var o = {}; cols.forEach(function(c,j){ o[c]=filas[i][j]; });
+
+function encabezados_(h) {
+  var ultima = h.getLastColumn();
+  if (ultima < 1) return [];
+  return h.getRange(1, 1, 1, ultima).getValues()[0].filter(function (c) { return c !== ""; });
+}
+
+function leerTabla_(tabla) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var h = ss.getSheetByName(tabla);
+  if (!h) return [];
+  var cols = encabezados_(h);
+  if (!cols.length) return [];
+  var filas = h.getDataRange().getValues();
+  var out = [];
+  for (var i = 1; i < filas.length; i++) {
+    if (filas[i][0] === "" || filas[i][0] === null) continue;
+    var o = {};
+    cols.forEach(function (c, j) {
+      var v = filas[i][j];
+      if (v instanceof Date) v = Utilities.formatDate(v, Session.getScriptTimeZone(), "yyyy-MM-dd");
+      o[c] = v;
+    });
     out.push(o);
   }
   return out;
 }
-function doGet(e){
-  var datos = {};
-  Object.keys(TABLAS).forEach(function(t){ datos[t]=leerTabla(t); });
-  return ContentService.createTextOutput(JSON.stringify(datos))
-    .setMimeType(ContentService.MimeType.JSON);
+
+function columnasDe_(registros, columnas) {
+  var cols = ["id", "negocio_id"];
+  (columnas || []).forEach(function (c) { if (cols.indexOf(c) < 0) cols.push(c); });
+  (registros || []).forEach(function (r) {
+    Object.keys(r || {}).forEach(function (c) { if (cols.indexOf(c) < 0) cols.push(c); });
+  });
+  return cols;
 }
-function doPost(e){
-  var req = JSON.parse(e.postData.contents);
-  if(req.accion === "volcar"){
-    Object.keys(TABLAS).forEach(function(t){
-      var h = hoja(t); h.clearContents(); h.appendRow(TABLAS[t]);
-      (req.datos[t]||[]).forEach(function(r){
-        h.appendRow(TABLAS[t].map(function(c){ return r[c] ?? ""; }));
+
+function guardar_(tabla, registro, columnas) {
+  var cols = columnasDe_([registro], columnas);
+  var h = hoja_(tabla, cols);
+  var encabezados = encabezados_(h);
+  var valores = encabezados.map(function (c) {
+    var v = registro[c];
+    return v === undefined || v === null ? "" : v;
+  });
+  var filas = h.getDataRange().getValues();
+  for (var i = 1; i < filas.length; i++) {
+    if (String(filas[i][0]) === String(registro.id)) {
+      h.getRange(i + 1, 1, 1, encabezados.length).setValues([valores]);
+      return "actualizado";
+    }
+  }
+  h.appendRow(valores);
+  return "creado";
+}
+
+function borrar_(tabla, id) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var h = ss.getSheetByName(tabla);
+  if (!h) return 0;
+  var filas = h.getDataRange().getValues();
+  var borrados = 0;
+  for (var i = filas.length - 1; i >= 1; i--) {
+    if (String(filas[i][0]) === String(id)) { h.deleteRow(i + 1); borrados++; }
+  }
+  return borrados;
+}
+
+function volcadoTabla_(tabla, registros, columnas) {
+  var cols = columnasDe_(registros, columnas);
+  var h = hoja_(tabla, cols);
+  h.clearContents();
+  h.appendRow(cols);
+  h.setFrozenRows(1);
+  if (registros && registros.length) {
+    var valores = registros.map(function (r) {
+      return cols.map(function (c) {
+        var v = r[c];
+        return v === undefined || v === null ? "" : v;
       });
     });
-  } else if(req.accion === "guardar"){
-    var h = hoja(req.tabla), cols = TABLAS[req.tabla];
-    var filas = h.getDataRange().getValues(), fila = -1;
-    for(var i=1;i<filas.length;i++) if(filas[i][0]===req.registro.id) fila=i+1;
-    var valores = cols.map(function(c){ return req.registro[c] ?? ""; });
-    if(fila>0) h.getRange(fila,1,1,cols.length).setValues([valores]);
-    else h.appendRow(valores);
-  } else if(req.accion === "borrar"){
-    var h2 = hoja(req.tabla), filas2 = h2.getDataRange().getValues();
-    for(var j=filas2.length-1;j>=1;j--)
-      if(filas2[j][0]===req.registro.id) h2.deleteRow(j+1);
+    h.getRange(2, 1, valores.length, cols.length).setValues(valores);
   }
-  return ContentService.createTextOutput(JSON.stringify({ok:true}))
-    .setMimeType(ContentService.MimeType.JSON);
+  return registros ? registros.length : 0;
+}
+
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  var accion = p.accion || "listar";
+  if (accion === "ping") return json_({ ok: true, app: "Saldova Cloudflare PRUEBA" });
+  if (accion === "listar") {
+    if (p.tabla) {
+      if (!nombreValido_(p.tabla)) return json_({ ok: false, error: "tabla no válida" });
+      return json_({ ok: true, tabla: p.tabla, registros: leerTabla_(p.tabla) });
+    }
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var datos = {};
+    ss.getSheets().forEach(function (h) {
+      var nombre = h.getName();
+      if (nombreValido_(nombre)) datos[nombre] = leerTabla_(nombre);
+    });
+    return json_({ ok: true, datos: datos });
+  }
+  return json_({ ok: false, error: "acción GET no reconocida: " + accion });
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var req = JSON.parse(e.postData.contents);
+    if (req.accion === "guardar") {
+      if (!nombreValido_(req.tabla) || !req.registro || !req.registro.id) {
+        return json_({ ok: false, error: "guardar necesita tabla válida y registro.id" });
+      }
+      var r = guardar_(req.tabla, req.registro, req.columnas);
+      return json_({ ok: true, resultado: r, tabla: req.tabla, id: req.registro.id });
+    }
+    if (req.accion === "borrar") {
+      if (!nombreValido_(req.tabla) || !req.id) {
+        return json_({ ok: false, error: "borrar necesita tabla válida e id" });
+      }
+      return json_({ ok: true, borrados: borrar_(req.tabla, req.id), tabla: req.tabla, id: req.id });
+    }
+    if (req.accion === "volcado") {
+      if (req.tabla) {
+        if (!nombreValido_(req.tabla)) return json_({ ok: false, error: "tabla no válida" });
+        var n = volcadoTabla_(req.tabla, req.registros || [], req.columnas);
+        return json_({ ok: true, tabla: req.tabla, registros: n });
+      }
+      if (req.datos) {
+        var resumen = {};
+        Object.keys(req.datos).forEach(function (tabla) {
+          if (nombreValido_(tabla)) {
+            resumen[tabla] = volcadoTabla_(tabla, req.datos[tabla] || [], null);
+          }
+        });
+        return json_({ ok: true, tablas: resumen });
+      }
+      return json_({ ok: false, error: "volcado necesita tabla+registros o datos" });
+    }
+    return json_({ ok: false, error: "acción POST no reconocida: " + req.accion });
+  } catch (err) {
+    return json_({ ok: false, error: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
 }`;
 </script>
 </body>
